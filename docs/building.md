@@ -5,7 +5,7 @@ signing) live in gitignored files; the repository has none.
 
 ## Apple: Mac host, iPhone/iPad viewer, Apple TV viewer
 
-Requirements: macOS 14+, Xcode 16+. The Xcode project is committed: open `apple/Atalaya.xcodeproj`.
+Requirements: macOS 14+ and the current Xcode (tested with Xcode 27.3; older ones may not build). The Xcode project is committed: open `apple/Atalaya.xcodeproj`.
 
 ```bash
 cd apple

@@ -28,7 +28,7 @@ The human-readable version of these steps is [INSTALL.md](INSTALL.md); use it as
 
 ## Step 2. Check prerequisites (read-only)
 
-- macOS: `sw_vers -productVersion` (14+), `xcodebuild -version` (16+).
+- macOS: `sw_vers -productVersion` (14+), `xcodebuild -version` (tested with 27.3; older may fail).
 - Linux: `echo $XDG_SESSION_TYPE` (wayland), `echo $HYPRLAND_INSTANCE_SIGNATURE` (non-empty), `nvidia-smi`,
   `python3 --version` (3.10+), `pkg-config --exists libavcodec && echo ok`.
 - Android: `java -version` (17+), an Android SDK path, `adb version`.

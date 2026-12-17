@@ -19,7 +19,7 @@ cd atalaya-os
 
 ## 1. Host on a Mac (macOS 14+)
 
-Needs: Xcode 16 or newer (free, Mac App Store) and an Apple ID added in Xcode → Settings → Accounts
+Needs: the current Xcode (developed and tested with Xcode 27.3; older versions may not build) (free, Mac App Store) and an Apple ID added in Xcode → Settings → Accounts
 (a free Apple ID works).
 
 1. Open `apple/Atalaya.xcodeproj` in Xcode.
