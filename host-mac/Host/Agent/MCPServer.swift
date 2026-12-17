@@ -5,7 +5,8 @@ import AtalayaKit
 /// Model Context Protocol over Streamable HTTP (JSON responses, no server-initiated stream).
 /// Endpoint: http://127.0.0.1:47701/mcp, bearer token required.
 final class MCPServer {
-    static let port: UInt16 = 47701
+    /// 47701, or the next free one (47720–47729) when another program (e.g. a second Atalaya host) already uses it.
+    static let port: UInt16 = PortPicker.firstFree([47701] + Array(47720...47729), loopbackOnly: true) ?? 47701
     static let supportedVersions = ["2025-11-25", "2025-06-18", "2025-03-26"]
 
     let token: String

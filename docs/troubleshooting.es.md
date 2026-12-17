@@ -5,6 +5,7 @@
 | Problema | Prueba |
 |---|---|
 | La computadora no aparece | ¿Mismo Wi-Fi? Algunos routers bloquean Bonjour/mDNS entre aparatos ("aislamiento de clientes"). Usa **Add by address** con la IP de la computadora. En iOS revisa Ajustes → Privacidad → Red local → Atalaya. |
+| Dos hosts de Atalaya en una Mac | Sin problema: el segundo toma el siguiente puerto libre (47710+) y Bonjour se lo dice a los visores. Si lo agregas por dirección, usa `dirección:puerto` de su registro. |
 | "Conexión rechazada" o no contesta | El host no está corriendo o un firewall bloquea el TCP 47700. Linux: `systemctl --user status atalaya-os-host`. Windows: revisa las reglas de firewall "Atalaya OS Host". |
 | No sale el código de emparejamiento | Mac: abre el panel de la barra de menús. Linux: `~/.local/state/atalaya-os/pairing-code.txt`. Windows: `%APPDATA%\AtalayaOS\pairing-code.txt`. |
 | "Emparejamiento bloqueado" | Demasiados códigos equivocados. Mac: barra de menús → Unlock pairing. Linux/Windows: `python -m atalaya_host unlock` en la carpeta del host. |

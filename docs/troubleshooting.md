@@ -5,6 +5,7 @@
 | Problem | Try |
 |---|---|
 | The computer doesn't show up | Same Wi-Fi? Some routers block Bonjour/mDNS between devices ("client isolation"). Use **Add by address** with the computer's IP. On iOS, check Settings → Privacy → Local Network → Atalaya. |
+| Two Atalaya hosts on one Mac | Fine: the second one picks the next free port (47710+) and Bonjour tells viewers. When adding it by address, use `address:port` from its log. |
 | "Connection refused" / times out | The host isn't running, or a firewall blocks TCP 47700. Linux: `systemctl --user status atalaya-os-host`. Windows: check the "Atalaya OS Host" firewall rules. |
 | No pairing code appears | Mac: open the menu bar panel. Linux: `~/.local/state/atalaya-os/pairing-code.txt`. Windows: `%APPDATA%\AtalayaOS\pairing-code.txt`. |
 | "Pairing locked" | Too many wrong codes. Mac: menu bar → Unlock pairing. Linux/Windows: `python -m atalaya_host unlock` in the host folder. |

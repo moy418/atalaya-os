@@ -101,5 +101,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="${VERSION}"; [[ "$tag" == v* ]] || tag="v$tag"
-          gh release create "$tag" dist/* --draft --prerelease --title "Atalaya OS $tag" --notes-file docs/release-notes.md \
-            --target "$GITHUB_SHA"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" dist/* --clobber      # same version built again: replace the files
+          else
+            gh release create "$tag" dist/* --draft --prerelease --title "Atalaya OS $tag" --notes-file docs/release-notes.md \
+              --target "$GITHUB_SHA"
+          fi
