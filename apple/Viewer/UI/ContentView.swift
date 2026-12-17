@@ -216,6 +216,8 @@ struct HostListView: View {
         .skyBackground()
         .onAppear {
             browser.start()
+            // Screenshots and App Review: launch with -AtalayaDemo to open the demo directly.
+            if ProcessInfo.processInfo.arguments.contains("-AtalayaDemo") { showDemo = true }
             DispatchQueue.main.asyncAfter(deadline: .now() + 4) { searchedLongEnough = true }
         }
         .onChange(of: autoKey, initial: true) { openTarget() }

@@ -417,7 +417,10 @@ struct EquiposView: View {
             }
             .padding(80)
         }
-        .onAppear { browser.start() }
+        .onAppear {
+            browser.start()
+            if ProcessInfo.processInfo.arguments.contains("-AtalayaDemo") { demo = true }
+        }
         .fullScreenCover(item: $open) { e in EquipoScreen(equipo: e) }
         .fullScreenCover(isPresented: $demo) { TVDemoScreen() }
         .sheet(isPresented: $adding) {

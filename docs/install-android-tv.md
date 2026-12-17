@@ -4,7 +4,7 @@
 
 ## Install the APK
 
-1. Download `atalaya-android-tv-<version>.apk` from the project's Releases page.
+1. Build the APK ([INSTALL.md](../INSTALL.md#6-viewer-on-android-tv--google-tv)); a signed APK on the Releases page is coming.
 2. Install it with one of these:
    - **From a computer with adb:** turn on *Developer options → USB/Network debugging* on the TV, then
      `adb connect <tv-ip>:5555` and `adb install -r atalaya-android-tv-<version>.apk`.

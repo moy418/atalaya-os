@@ -4,9 +4,8 @@
 
 ## Install
 
-- **TestFlight (public beta):** install TestFlight on the Apple TV and redeem the invitation from the
-  project's Releases page.
-- **From source:** see [building.md](building.md#iphone-ipad-and-apple-tv).
+- **From source (this beta):** [INSTALL.md](../INSTALL.md#5-viewer-on-apple-tv-tvos-17).
+- **TestFlight (coming):** a public TestFlight link will be posted in the README.
 
 ## Connect
 

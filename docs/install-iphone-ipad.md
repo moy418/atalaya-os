@@ -4,8 +4,8 @@
 
 ## Install
 
-- **TestFlight (public beta):** open the TestFlight link from the project's Releases page on your iPhone or iPad.
-- **From source:** see [building.md](building.md#iphone-ipad-and-apple-tv).
+- **From source (this beta):** [INSTALL.md](../INSTALL.md#4-viewer-on-iphone-or-ipad-ios-17).
+- **TestFlight (coming):** a public TestFlight link will be posted in the README.
 
 ## Connect
 

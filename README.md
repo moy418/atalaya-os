@@ -2,12 +2,37 @@
 
 # Atalaya OS
 
-See and control your computers from your phone, tablet or TV. Open source, no servers, end-to-end encrypted.
+**Your computers, on every screen you own.** See and control a Mac, Linux or Windows computer from an iPhone,
+iPad, Apple TV or Android TV, at home or away. Open source, no accounts, no servers, end-to-end encrypted.
 
-> **Beta (v0.1).** Things will break and change. Please [report what you find](CONTRIBUTING.md#reporting-bugs).
-> Security issues: see [SECURITY.md](SECURITY.md).
+<p align="center"><img src="docs/assets/overview.svg" width="760" alt="Viewers on iPhone, iPad, Apple TV and Android TV connect directly to hosts on Mac, Linux and Windows"></p>
+
+- **A screen that fits the device.** On a Mac or Linux PC, each phone, tablet or TV gets its own virtual display
+  sized to it, so an iPad gets an iPad-shaped desktop instead of a squinty mirror.
+- **Real input.** Touch, trackpad gestures, hardware keyboards with ⌘⌥⌃⇧, TV remotes, clipboard both ways.
+- **Sound both ways.** Hear the computer on your device, and (optionally) use your phone's microphone as the computer's mic.
+- **AI agents with a hand on the brake.** On the Mac, an MCP server lets agents like Claude Code use the computer
+  while you watch; they ask first and pause the moment you touch the screen.
+- **Private by design.** Devices pair with a 6-digit code and talk directly, encrypted. Nothing goes through a server,
+  because there isn't one.
+
+> **Beta (v0.1).** Expect rough edges. Please [report what you find](CONTRIBUTING.md#reporting-bugs).
+> Security issues: [SECURITY.md](SECURITY.md).
 
 *Atalaya* is Spanish for a watchtower.
+
+## Install
+
+- **By hand:** [INSTALL.md](INSTALL.md), step by step (about 30–60 minutes the first time; this beta is built
+  from source).
+- **With your AI agent:** give [AGENT-INSTALL.md](AGENT-INSTALL.md) to Claude Code, Codex, Cursor or any coding
+  agent and it will set things up with you, asking before anything that needs your password or a download.
+
+## See it first: demo mode
+
+The iPhone, iPad and Apple TV viewers have a **Demo** screen that needs no computer and no network: a sample desktop where you can try the
+pointer, windows and the AI-agent explainer before installing a host. On iPhone/iPad tap **Try the demo**; on
+Apple TV pick **Demo**.
 
 ## What do I install?
 
@@ -49,10 +74,6 @@ the computer by its address.
 | Viewer's microphone as a computer mic | ✅ (optional driver, GPL) | ✅ (PipeWire) | — |
 | AI agents (MCP) that ask before acting | ✅ | — | — |
 
-## Try it without a computer
-
-Every viewer has a **Demo** screen (no network needed), so you can see the controls before installing a host.
-
 ## AI agents (Mac host)
 
 The Mac host includes an MCP server for agents such as Claude Code. It only listens on the Mac itself
@@ -71,7 +92,20 @@ the agent takes control**, and you can pause it at any time by touching the scre
 | [`mic-mac/`](mic-mac) | Optional macOS microphone driver, based on BlackHole | **GPL-3.0** |
 | [`docs/`](docs) | Install guides, building, protocol, troubleshooting | MIT |
 
-Building everything from source: [docs/building.md](docs/building.md).
+Building everything from source: [docs/building.md](docs/building.md). Regenerating the README screenshots:
+`scripts/capture-demo-screens.sh` (Mac with Xcode).
+
+## Beta status
+
+| Piece | Status |
+|---|---|
+| Mac host | builds and runs; virtual displays, audio, MCP agents |
+| iPhone / iPad viewer | builds; demo mode; UI mostly in Spanish for now |
+| Apple TV viewer | basic (pointer, click, keyboard); compile-tested |
+| Android TV viewer | builds and passes its tests; not yet tried on many TVs |
+| Linux host | Hyprland + NVIDIA only |
+| Windows host | written, **untested** |
+| Prebuilt downloads (DMG, TestFlight, APK) | coming; build from source for now |
 
 ## License
 

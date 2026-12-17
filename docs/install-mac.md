@@ -8,9 +8,8 @@ on the same network, or on the same Tailscale network.
 
 ## 1. Install
 
-- **Release (recommended):** download `Atalaya-<version>.dmg` from the GitHub
-  [Releases](../../../releases) page, open it and drag **Atalaya** to Applications.
-- **From source:** see [building.md](building.md#mac-host).
+- **From source (this beta):** follow [INSTALL.md](../INSTALL.md#1-host-on-a-mac-macos-14).
+- **Release (coming):** a signed, notarized `Atalaya-<version>.dmg` on the GitHub Releases page.
 
 ## 2. First launch and permissions
 
