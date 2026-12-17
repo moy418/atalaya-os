@@ -5,16 +5,16 @@ signing) live in gitignored files; the repository has none.
 
 ## Apple: Mac host, iPhone/iPad viewer, Apple TV viewer
 
-Requirements: macOS 14+, Xcode 16+, [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
+Requirements: macOS 14+, Xcode 16+. The Xcode project is committed: open `apple/Atalaya.xcodeproj`.
 
 ```bash
 cd apple
 cp Config/Local.xcconfig.example Config/Local.xcconfig   # optional for simulators; needed to sign
-xcodegen generate                                        # creates Atalaya.xcodeproj (not in git)
 ```
 
 `Config/Local.xcconfig` sets `DEVELOPMENT_TEAM` (your Apple Team ID) and `ATALAYA_BUNDLE_PREFIX` (a reverse-DNS
-prefix you own; targets add `.host`, `.viewer` and `.tv`).
+prefix you own; targets add `.host`, `.viewer` and `.tv`). After adding or removing source files, regenerate the
+project with `python3 tools/generate-xcodeproj.py`.
 
 ### Mac host
 

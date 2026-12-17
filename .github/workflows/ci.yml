@@ -35,12 +35,10 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-      - run: brew install xcodegen
       - working-directory: apple/Packages/AtalayaKit
         run: swift test
       - working-directory: apple
         run: |
-          xcodegen generate
           xcodebuild -project Atalaya.xcodeproj -scheme AtalayaHost -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
           xcodebuild -project Atalaya.xcodeproj -scheme AtalayaViewer -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
           xcodebuild -project Atalaya.xcodeproj -scheme AtalayaTV -destination 'generic/platform=tvOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build

@@ -17,9 +17,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.productivity</string>
 	<key>LSMinimumSystemVersion</key>
@@ -35,6 +35,6 @@
 	<key>NSHumanReadableCopyright</key>
 	<string>Atalaya contributors, MIT License</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Lets your iPhone or iPad find this Mac and connect to it.</string>
+	<string>Lets your phone, tablet or TV find this Mac and connect to it.</string>
 </dict>
 </plist>

@@ -10,4 +10,7 @@ DEVELOPMENT_TEAM =
 MARKETING_VERSION = 0.1.0
 CURRENT_PROJECT_VERSION = 1
 
+// Without a Team, the Mac host is signed "to run locally" (ad hoc). Local.xcconfig can override this.
+CODE_SIGN_IDENTITY[sdk=macosx*] = -
+
 #include? "Local.xcconfig"

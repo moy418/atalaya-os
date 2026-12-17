@@ -1,0 +1,1077 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		00E6C4030F75A27916B785C1 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = ActionLog.swift;
+			path = "../host-mac/Host/Agent/ActionLog.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		013E759E5370570D0497B5DF = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = KeyMap.swift;
+			path = "../host-mac/Host/Input/KeyMap.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		017FE87DBC7E40E7D7CDC991 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E464A9870905FE8E5A0CDE94,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		08697E434799DD1886AEA3AC = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			name = Assets.xcassets;
+			path = Viewer/Assets.xcassets;
+			sourceTree = SOURCE_ROOT;
+		};
+		0A4F2086A2CA99FD7069B7DC = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				31C217AE13FFC100ED0E3E3F,
+				28DE6DA206F06D9ECE223A87,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0E86193A7D5E1195087D4658 = {
+			isa = XCSwiftPackageProductDependency;
+			package = E687912AA48A5FB9FD4077B8;
+			productName = AtalayaKit;
+		};
+		109B52E421DFC98EE27D2AC4 = {
+			isa = PBXBuildFile;
+			fileRef = 36FAD2DB26FB20B3614FB83C;
+		};
+		143316EFA63A64AFBD6358DC = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = RemoteScreenView.swift;
+			path = Viewer/Screen/RemoteScreenView.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		170BA711B1038A7482FC74CA = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = CGVirtualDisplay.h;
+			path = "../host-mac/Host/Display/CGVirtualDisplay.h";
+			sourceTree = SOURCE_ROOT;
+		};
+		18FD9B154CFA0D24902D5136 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				33742CAFAF8331409D2D785E,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1D8D525A31284E889C5CE684 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9CA9127C9D543289F71EE690;
+			buildPhases = (
+				D774BE9212540BF5DAE18C1D,
+				ED7AB08300D5FA2188B3F68E,
+				788ECDEF11B0628CD75E475A,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AtalayaHost;
+			packageProductDependencies = (
+				B1DC1EDB88B1AD4D7F6A71DC,
+			);
+			productName = AtalayaHost;
+			productReference = AAFA92BFA47E69AA5A5CB76F;
+			productType = "com.apple.product-type.application";
+		};
+		1DDAB27515E50202F6A47B77 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = ControlArbiter.swift;
+			path = "../host-mac/Host/Agent/ControlArbiter.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		1EE1DEC51E1E88967EF2B3D9 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AtalayaTVApp.swift;
+			path = TV/AtalayaTVApp.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		1FEB0A66BF97D5D4B654E7BB = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B4C9773F9E39EE06A58EF975;
+			buildPhases = (
+				6F5EC59F812143AE242DAAA5,
+				9B6CD433A2B60C44456B5C13,
+				B6B6621775D23D2DD3BDA9F8,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AtalayaTV;
+			packageProductDependencies = (
+				323621E9834E8F01655A8817,
+			);
+			productName = AtalayaTV;
+			productReference = EF10957ED0C3F7F0F1EE2A09;
+			productType = "com.apple.product-type.application";
+		};
+		20C07CC385397A8FA6B3E38E = {
+			isa = PBXBuildFile;
+			fileRef = 00E6C4030F75A27916B785C1;
+		};
+		2429CAC73F792D5BA6006F04 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			name = "Bridging-Header.h";
+			path = "../host-mac/Host/Display/Bridging-Header.h";
+			sourceTree = SOURCE_ROOT;
+		};
+		25D60DF5047FEF07DC4DD34A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = DemoScreen.swift;
+			path = Viewer/UI/DemoScreen.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		28DE6DA206F06D9ECE223A87 = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B383A788FC7EF9D7A7E3215B;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		292D418969FAA80FFBC4E0DE = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			name = AtalayaHost.entitlements;
+			path = "../host-mac/Host/AtalayaHost.entitlements";
+			sourceTree = SOURCE_ROOT;
+		};
+		29622BFF3E214B60A6C34BF1 = {
+			isa = PBXBuildFile;
+			fileRef = 1DDAB27515E50202F6A47B77;
+		};
+		29E4FE1A3CE2C8D13A4FA622 = {
+			isa = PBXGroup;
+			children = (
+				00E6C4030F75A27916B785C1,
+				3FB2DDEC1F20D101ED345F0A,
+				65CB456F886AE804A4D8183C,
+				DE70BAA76E3827842514AE04,
+				1DDAB27515E50202F6A47B77,
+				47848B7669F1BB4B0E337251,
+				E83392ECE106064E347B4297,
+				87E5C9AFA29250FD6A617E53,
+				36FAD2DB26FB20B3614FB83C,
+				411FE447272186EC6B4EE024,
+				8BE497DE6BB1D35BEEF9B51F,
+				C4A0830F6583EE9525A7DBEC,
+				7DD98084E2A4B9ACB8C6CC88,
+				A72814FECB5DDB7BD549DE51,
+				C01E9D07A1401CBB85DD9F7D,
+				EAB89F7DD1F0238F91777288,
+				292D418969FAA80FFBC4E0DE,
+				AA53BA547844BD2D000A893D,
+				8B2D74502986F5EC0A93C602,
+				F4908142D3BA645C6FCBD58D,
+				2429CAC73F792D5BA6006F04,
+				170BA711B1038A7482FC74CA,
+				B00FF636901C03EE599224D5,
+				EF803546EA070C72F73A5FBB,
+				E8924F78BC35813CA9CFA434,
+				FEFDB6DD520E4AEC20EC6934,
+				013E759E5370570D0497B5DF,
+				B6B7C494FA14E8792547236B,
+				EA80F8DD0FED8ADE678A072F,
+				E071294622F18E220B8E29AE,
+				790F2DEFF128CE8B866A6220,
+				92836B081F170591FCEFB89E,
+			);
+			name = AtalayaHost;
+			sourceTree = "<group>";
+		};
+		29FD579A8E53A83D0EFE958F = {
+			isa = PBXBuildFile;
+			fileRef = 8BE497DE6BB1D35BEEF9B51F;
+		};
+		2D03C0C31DC36E6E0F9B37F3 = {
+			isa = PBXBuildFile;
+			fileRef = EAB89F7DD1F0238F91777288;
+		};
+		31C217AE13FFC100ED0E3E3F = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B383A788FC7EF9D7A7E3215B;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		323621E9834E8F01655A8817 = {
+			isa = XCSwiftPackageProductDependency;
+			package = E687912AA48A5FB9FD4077B8;
+			productName = AtalayaKit;
+		};
+		33742CAFAF8331409D2D785E = {
+			isa = PBXBuildFile;
+			productRef = 0E86193A7D5E1195087D4658;
+		};
+		36FAD2DB26FB20B3614FB83C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AtalayaHostApp.swift;
+			path = "../host-mac/Host/App/AtalayaHostApp.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		3990AB9C5FE8DEDAE578021B = {
+			isa = PBXBuildFile;
+			fileRef = 25D60DF5047FEF07DC4DD34A;
+		};
+		3A5342C3F285E3B5E5D1B7F5 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = ViewerConnection.swift;
+			path = Viewer/Net/ViewerConnection.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		3C6312FC67AB53CB1B3AA6CA = {
+			isa = PBXBuildFile;
+			fileRef = 013E759E5370570D0497B5DF;
+		};
+		3FB2DDEC1F20D101ED345F0A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AgentOverlay.swift;
+			path = "../host-mac/Host/Agent/AgentOverlay.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		3FD720C910EC207FCD2F6698 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AtalayaViewerApp.swift;
+			path = Viewer/App/AtalayaViewerApp.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		411FE447272186EC6B4EE024 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = "HostController+Agents.swift";
+			path = "../host-mac/Host/App/HostController+Agents.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		43327175E3C0E96DAA29407D = {
+			isa = PBXGroup;
+			children = (
+				AAFA92BFA47E69AA5A5CB76F,
+				9E204762F2344AB0C6A5862B,
+				EF10957ED0C3F7F0F1EE2A09,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		47848B7669F1BB4B0E337251 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LocalHTTPServer.swift;
+			path = "../host-mac/Host/Agent/LocalHTTPServer.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		4A4552240604E48822F83065 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = SessionSheets.swift;
+			path = Viewer/UI/SessionSheets.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		4DAC141F82012CA8FD159201 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = HostBrowser.swift;
+			path = Viewer/Net/HostBrowser.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		4DEB2E3A074259A117D596B7 = {
+			isa = PBXBuildFile;
+			fileRef = E83392ECE106064E347B4297;
+		};
+		4E1354DDE4625B89895489CE = {
+			isa = PBXBuildFile;
+			fileRef = EA80F8DD0FED8ADE678A072F;
+		};
+		510BF64184A429554728B5DF = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			name = Info.plist;
+			path = Viewer/Info.plist;
+			sourceTree = SOURCE_ROOT;
+		};
+		51AA9021146122221028B622 = {
+			isa = PBXGroup;
+			children = (
+				3FD720C910EC207FCD2F6698,
+				FEE03F04337FAC703BD077E0,
+				08697E434799DD1886AEA3AC,
+				90965EC5216CB8F0C747CA6A,
+				510BF64184A429554728B5DF,
+				4DAC141F82012CA8FD159201,
+				3A5342C3F285E3B5E5D1B7F5,
+				143316EFA63A64AFBD6358DC,
+				68D0EB03C324F2B050DC1100,
+				98C61134E0E66643509E36A3,
+				25D60DF5047FEF07DC4DD34A,
+				E56DE7A1EDA5130ACCF70B44,
+				4A4552240604E48822F83065,
+				69EE5F5DDF0247B5A16EAC19,
+			);
+			name = AtalayaViewer;
+			sourceTree = "<group>";
+		};
+		53B68A9B8F3B552367C5695D = {
+			isa = PBXBuildFile;
+			fileRef = 143316EFA63A64AFBD6358DC;
+		};
+		54390EB5786D243E94D6845A = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B383A788FC7EF9D7A7E3215B;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(CURRENT_PROJECT_VERSION)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Viewer/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = "$(MARKETING_VERSION)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ATALAYA_BUNDLE_PREFIX).viewer";
+				PRODUCT_NAME = Atalaya;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5A0B5100E9C3801DEE356886 = {
+			isa = PBXBuildFile;
+			fileRef = DE70BAA76E3827842514AE04;
+		};
+		5A60C7D0D88157F879CBC692 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = Equipos.swift;
+			path = TV/Equipos.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		5CEA505AD7EF6BE1D97A42D2 = {
+			isa = PBXBuildFile;
+			fileRef = 3FB2DDEC1F20D101ED345F0A;
+		};
+		5E31222F3A622DC4AC10052F = {
+			isa = PBXBuildFile;
+			fileRef = A72814FECB5DDB7BD549DE51;
+		};
+		61CDB21717BB9753888634B3 = {
+			isa = PBXBuildFile;
+			productRef = 323621E9834E8F01655A8817;
+		};
+		65CB456F886AE804A4D8183C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AgentSupport.swift;
+			path = "../host-mac/Host/Agent/AgentSupport.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		66ADC382DA4DC6DC7D4A96AB = {
+			isa = PBXGroup;
+			children = (
+				74366BEDC01ABEB6E383D470,
+				29E4FE1A3CE2C8D13A4FA622,
+				51AA9021146122221028B622,
+				9C54EAB2F28E0CDC95482B80,
+				43327175E3C0E96DAA29407D,
+			);
+			sourceTree = "<group>";
+		};
+		68D0EB03C324F2B050DC1100 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AppKeys.swift;
+			path = Viewer/UI/AppKeys.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		69EE5F5DDF0247B5A16EAC19 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = SessionView.swift;
+			path = Viewer/UI/SessionView.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		6F5EC59F812143AE242DAAA5 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B2E7E28F7E6C2F023CCD66DE,
+				7D31CD80E9BB0330C6F730AA,
+				DD6BC6F59EBBD5A5B8FBC667,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		70F5D68CF7A5FA36F56566D8 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FFA81793C9AE820F85B31CA9,
+				CE94AA38664452977D584DC2,
+				752EF8277B4DB229C8E047D1,
+				B7DC5D8B17E85314A46D24AD,
+				A79FE39B47384EC9252E3317,
+				53B68A9B8F3B552367C5695D,
+				B5E9632E8AF70051D25E6C76,
+				EEAD72BDB07495B13E941F5D,
+				3990AB9C5FE8DEDAE578021B,
+				A783D199ECC9068F11D3CCD9,
+				88F61202C35FBE3E4425A36F,
+				E2EF16FE7083D4A3596AB9EF,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		74366BEDC01ABEB6E383D470 = {
+			isa = PBXGroup;
+			children = (
+				B383A788FC7EF9D7A7E3215B,
+			);
+			name = Config;
+			sourceTree = "<group>";
+		};
+		752EF8277B4DB229C8E047D1 = {
+			isa = PBXBuildFile;
+			fileRef = 90965EC5216CB8F0C747CA6A;
+		};
+		788ECDEF11B0628CD75E475A = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2D03C0C31DC36E6E0F9B37F3,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		790F2DEFF128CE8B866A6220 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = PairingStore.swift;
+			path = "../host-mac/Host/Net/PairingStore.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		7D31CD80E9BB0330C6F730AA = {
+			isa = PBXBuildFile;
+			fileRef = 5A60C7D0D88157F879CBC692;
+		};
+		7DD98084E2A4B9ACB8C6CC88 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = HostController.swift;
+			path = "../host-mac/Host/App/HostController.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		8094B7F6F01723EE4FABF784 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			name = Info.plist;
+			path = TV/Info.plist;
+			sourceTree = SOURCE_ROOT;
+		};
+		80A06986604BD412544911E0 = {
+			isa = PBXBuildFile;
+			fileRef = FEFDB6DD520E4AEC20EC6934;
+		};
+		838753A38341AD7AE2800951 = {
+			isa = PBXBuildFile;
+			fileRef = 47848B7669F1BB4B0E337251;
+		};
+		879E15C1785E91DA04EF1CB4 = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B383A788FC7EF9D7A7E3215B;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(CURRENT_PROJECT_VERSION)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TV/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = "$(MARKETING_VERSION)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ATALAYA_BUNDLE_PREFIX).tv";
+				PRODUCT_NAME = Atalaya;
+				SDKROOT = appletvos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Release;
+		};
+		87E5C9AFA29250FD6A617E53 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AppState.swift;
+			path = "../host-mac/Host/App/AppState.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		88F61202C35FBE3E4425A36F = {
+			isa = PBXBuildFile;
+			fileRef = 4A4552240604E48822F83065;
+		};
+		8B2D74502986F5EC0A93C602 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = ScreenStreamer.swift;
+			path = "../host-mac/Host/Capture/ScreenStreamer.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		8BE497DE6BB1D35BEEF9B51F = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = "HostController+Apps.swift";
+			path = "../host-mac/Host/App/HostController+Apps.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		8EA68A3E4A5D4280098FC80E = {
+			isa = PBXBuildFile;
+			fileRef = F4908142D3BA645C6FCBD58D;
+		};
+		90965EC5216CB8F0C747CA6A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AudioPlayer.swift;
+			path = Viewer/Audio/AudioPlayer.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		918313BEBB0B25DE64B171F8 = {
+			isa = PBXBuildFile;
+			fileRef = C01E9D07A1401CBB85DD9F7D;
+		};
+		92836B081F170591FCEFB89E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = TailscaleTrust.swift;
+			path = "../host-mac/Host/Net/TailscaleTrust.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		98AB14E740F08894D30CA623 = {
+			isa = PBXBuildFile;
+			fileRef = EF803546EA070C72F73A5FBB;
+		};
+		98C08C8C012606D628DFFD1E = {
+			isa = PBXBuildFile;
+			fileRef = B00FF636901C03EE599224D5;
+		};
+		98C61134E0E66643509E36A3 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = ContentView.swift;
+			path = Viewer/UI/ContentView.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		98F54143AB4E86B28C3AFEE0 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 0A4F2086A2CA99FD7069B7DC;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 66ADC382DA4DC6DC7D4A96AB;
+			packageReferences = (
+				E687912AA48A5FB9FD4077B8,
+			);
+			productRefGroup = 43327175E3C0E96DAA29407D;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1D8D525A31284E889C5CE684,
+				F69F8278B398946ED0B4900B,
+				1FEB0A66BF97D5D4B654E7BB,
+			);
+		};
+		9B6CD433A2B60C44456B5C13 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				61CDB21717BB9753888634B3,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9C54EAB2F28E0CDC95482B80 = {
+			isa = PBXGroup;
+			children = (
+				1EE1DEC51E1E88967EF2B3D9,
+				5A60C7D0D88157F879CBC692,
+				8094B7F6F01723EE4FABF784,
+			);
+			name = AtalayaTV;
+			sourceTree = "<group>";
+		};
+		9CA9127C9D543289F71EE690 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B6963A2DE2F4A89AD71819E5,
+				E66949AA3E3C678D660FC74D,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9E0F51A0EFAEAC9973981488 = {
+			isa = PBXBuildFile;
+			fileRef = 87E5C9AFA29250FD6A617E53;
+		};
+		9E204762F2344AB0C6A5862B = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = AtalayaViewer.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9EE62BEB1CB813EFBFBD7C4B = {
+			isa = PBXBuildFile;
+			fileRef = C4A0830F6583EE9525A7DBEC;
+		};
+		A72814FECB5DDB7BD549DE51 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = MenuView.swift;
+			path = "../host-mac/Host/App/MenuView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		A72E30E1087BA8A74AE689FF = {
+			isa = PBXBuildFile;
+			fileRef = 92836B081F170591FCEFB89E;
+		};
+		A783D199ECC9068F11D3CCD9 = {
+			isa = PBXBuildFile;
+			fileRef = E56DE7A1EDA5130ACCF70B44;
+		};
+		A79FE39B47384EC9252E3317 = {
+			isa = PBXBuildFile;
+			fileRef = 3A5342C3F285E3B5E5D1B7F5;
+		};
+		AA53BA547844BD2D000A893D = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = OpusAudioEncoder.swift;
+			path = "../host-mac/Host/Capture/OpusAudioEncoder.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AAFA92BFA47E69AA5A5CB76F = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = AtalayaHost.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		AFF1769F8D243FA1097EE1C3 = {
+			isa = PBXBuildFile;
+			fileRef = 411FE447272186EC6B4EE024;
+		};
+		B00FF636901C03EE599224D5 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = DisplayPolicy.swift;
+			path = "../host-mac/Host/Display/DisplayPolicy.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		B1DC1EDB88B1AD4D7F6A71DC = {
+			isa = XCSwiftPackageProductDependency;
+			package = E687912AA48A5FB9FD4077B8;
+			productName = AtalayaKit;
+		};
+		B2E7E28F7E6C2F023CCD66DE = {
+			isa = PBXBuildFile;
+			fileRef = 1EE1DEC51E1E88967EF2B3D9;
+		};
+		B383A788FC7EF9D7A7E3215B = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			name = Base.xcconfig;
+			path = Config/Base.xcconfig;
+			sourceTree = SOURCE_ROOT;
+		};
+		B4C9773F9E39EE06A58EF975 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F9BB4622D3511C54646889FA,
+				879E15C1785E91DA04EF1CB4,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B5E9632E8AF70051D25E6C76 = {
+			isa = PBXBuildFile;
+			fileRef = 68D0EB03C324F2B050DC1100;
+		};
+		B6963A2DE2F4A89AD71819E5 = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B383A788FC7EF9D7A7E3215B;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "../host-mac/Host/AtalayaHost.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = "$(CURRENT_PROJECT_VERSION)";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "../host-mac/Host/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = "$(MARKETING_VERSION)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ATALAYA_BUNDLE_PREFIX).host";
+				PRODUCT_NAME = Atalaya;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "../host-mac/Host/Display/Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B6B6621775D23D2DD3BDA9F8 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B6B7C494FA14E8792547236B = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = HostServer.swift;
+			path = "../host-mac/Host/Net/HostServer.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		B7DC5D8B17E85314A46D24AD = {
+			isa = PBXBuildFile;
+			fileRef = 4DAC141F82012CA8FD159201;
+		};
+		BDB0FE933A91626F0C1B1A20 = {
+			isa = PBXBuildFile;
+			fileRef = 7DD98084E2A4B9ACB8C6CC88;
+		};
+		BDC686AC8E086B37D2328157 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				54390EB5786D243E94D6845A,
+				FE20F00C4BA3E61D9C2A1974,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C01E9D07A1401CBB85DD9F7D = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = PairingWindow.swift;
+			path = "../host-mac/Host/App/PairingWindow.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		C4A0830F6583EE9525A7DBEC = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = "HostController+Pairing.swift";
+			path = "../host-mac/Host/App/HostController+Pairing.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		C6F1ADAAB2C0CFB1CC2DCDB5 = {
+			isa = PBXBuildFile;
+			fileRef = E071294622F18E220B8E29AE;
+		};
+		CE94AA38664452977D584DC2 = {
+			isa = PBXBuildFile;
+			fileRef = FEE03F04337FAC703BD077E0;
+		};
+		D166221C19E6D79CBAAEBFDB = {
+			isa = PBXBuildFile;
+			fileRef = B6B7C494FA14E8792547236B;
+		};
+		D287AE7970E61A64EB2E9ED8 = {
+			isa = PBXBuildFile;
+			fileRef = 790F2DEFF128CE8B866A6220;
+		};
+		D59B336CFF78B5425350B4CA = {
+			isa = PBXBuildFile;
+			fileRef = AA53BA547844BD2D000A893D;
+		};
+		D774BE9212540BF5DAE18C1D = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				20C07CC385397A8FA6B3E38E,
+				5CEA505AD7EF6BE1D97A42D2,
+				FA8F81350AD428422B2C7CCE,
+				5A0B5100E9C3801DEE356886,
+				29622BFF3E214B60A6C34BF1,
+				838753A38341AD7AE2800951,
+				4DEB2E3A074259A117D596B7,
+				9E0F51A0EFAEAC9973981488,
+				109B52E421DFC98EE27D2AC4,
+				AFF1769F8D243FA1097EE1C3,
+				29FD579A8E53A83D0EFE958F,
+				9EE62BEB1CB813EFBFBD7C4B,
+				BDB0FE933A91626F0C1B1A20,
+				5E31222F3A622DC4AC10052F,
+				918313BEBB0B25DE64B171F8,
+				D59B336CFF78B5425350B4CA,
+				DD93496AD478197850B94D93,
+				8EA68A3E4A5D4280098FC80E,
+				98C08C8C012606D628DFFD1E,
+				98AB14E740F08894D30CA623,
+				80A06986604BD412544911E0,
+				3C6312FC67AB53CB1B3AA6CA,
+				D166221C19E6D79CBAAEBFDB,
+				4E1354DDE4625B89895489CE,
+				C6F1ADAAB2C0CFB1CC2DCDB5,
+				D287AE7970E61A64EB2E9ED8,
+				A72E30E1087BA8A74AE689FF,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DD6BC6F59EBBD5A5B8FBC667 = {
+			isa = PBXBuildFile;
+			fileRef = 90965EC5216CB8F0C747CA6A;
+		};
+		DD93496AD478197850B94D93 = {
+			isa = PBXBuildFile;
+			fileRef = 8B2D74502986F5EC0A93C602;
+		};
+		DE70BAA76E3827842514AE04 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AgentTools.swift;
+			path = "../host-mac/Host/Agent/AgentTools.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		E071294622F18E220B8E29AE = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = HouseholdKey.swift;
+			path = "../host-mac/Host/Net/HouseholdKey.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		E1DBB080B4895C111C83483A = {
+			isa = PBXBuildFile;
+			productRef = B1DC1EDB88B1AD4D7F6A71DC;
+		};
+		E2EF16FE7083D4A3596AB9EF = {
+			isa = PBXBuildFile;
+			fileRef = 69EE5F5DDF0247B5A16EAC19;
+		};
+		E464A9870905FE8E5A0CDE94 = {
+			isa = PBXBuildFile;
+			fileRef = 08697E434799DD1886AEA3AC;
+		};
+		E56DE7A1EDA5130ACCF70B44 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = SessionControls.swift;
+			path = Viewer/UI/SessionControls.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		E66949AA3E3C678D660FC74D = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B383A788FC7EF9D7A7E3215B;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "../host-mac/Host/AtalayaHost.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = "$(CURRENT_PROJECT_VERSION)";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "../host-mac/Host/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = "$(MARKETING_VERSION)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ATALAYA_BUNDLE_PREFIX).host";
+				PRODUCT_NAME = Atalaya;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "../host-mac/Host/Display/Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E687912AA48A5FB9FD4077B8 = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/AtalayaKit;
+		};
+		E83392ECE106064E347B4297 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = MCPServer.swift;
+			path = "../host-mac/Host/Agent/MCPServer.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		E8924F78BC35813CA9CFA434 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			name = Info.plist;
+			path = "../host-mac/Host/Info.plist";
+			sourceTree = SOURCE_ROOT;
+		};
+		EA80F8DD0FED8ADE678A072F = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = HostSession.swift;
+			path = "../host-mac/Host/Net/HostSession.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		EAB89F7DD1F0238F91777288 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			name = Assets.xcassets;
+			path = "../host-mac/Host/Assets.xcassets";
+			sourceTree = SOURCE_ROOT;
+		};
+		ED7AB08300D5FA2188B3F68E = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E1DBB080B4895C111C83483A,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EEAD72BDB07495B13E941F5D = {
+			isa = PBXBuildFile;
+			fileRef = 98C61134E0E66643509E36A3;
+		};
+		EF10957ED0C3F7F0F1EE2A09 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = AtalayaTV.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		EF803546EA070C72F73A5FBB = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = WorkspaceDisplay.swift;
+			path = "../host-mac/Host/Display/WorkspaceDisplay.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		F4908142D3BA645C6FCBD58D = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = VideoEncoder.swift;
+			path = "../host-mac/Host/Capture/VideoEncoder.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		F69F8278B398946ED0B4900B = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BDC686AC8E086B37D2328157;
+			buildPhases = (
+				70F5D68CF7A5FA36F56566D8,
+				18FD9B154CFA0D24902D5136,
+				017FE87DBC7E40E7D7CDC991,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AtalayaViewer;
+			packageProductDependencies = (
+				0E86193A7D5E1195087D4658,
+			);
+			productName = AtalayaViewer;
+			productReference = 9E204762F2344AB0C6A5862B;
+			productType = "com.apple.product-type.application";
+		};
+		F9BB4622D3511C54646889FA = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B383A788FC7EF9D7A7E3215B;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(CURRENT_PROJECT_VERSION)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TV/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = "$(MARKETING_VERSION)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ATALAYA_BUNDLE_PREFIX).tv";
+				PRODUCT_NAME = Atalaya;
+				SDKROOT = appletvos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+		FA8F81350AD428422B2C7CCE = {
+			isa = PBXBuildFile;
+			fileRef = 65CB456F886AE804A4D8183C;
+		};
+		FE20F00C4BA3E61D9C2A1974 = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B383A788FC7EF9D7A7E3215B;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(CURRENT_PROJECT_VERSION)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Viewer/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = "$(MARKETING_VERSION)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ATALAYA_BUNDLE_PREFIX).viewer";
+				PRODUCT_NAME = Atalaya;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		FEE03F04337FAC703BD077E0 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = ViewerModel.swift;
+			path = Viewer/App/ViewerModel.swift;
+			sourceTree = SOURCE_ROOT;
+		};
+		FEFDB6DD520E4AEC20EC6934 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = InputInjector.swift;
+			path = "../host-mac/Host/Input/InputInjector.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		FFA81793C9AE820F85B31CA9 = {
+			isa = PBXBuildFile;
+			fileRef = 3FD720C910EC207FCD2F6698;
+		};
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0;
+}

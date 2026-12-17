@@ -64,7 +64,7 @@ the agent takes control**, and you can pause it at any time by touching the scre
 
 | Folder | What | License |
 |---|---|---|
-| [`apple/`](apple) | Xcode project (XcodeGen): iPhone/iPad viewer, Apple TV viewer, shared `AtalayaKit` package | MIT |
+| [`apple/`](apple) | Xcode project: Mac host, iPhone/iPad viewer, Apple TV viewer, shared `AtalayaKit` package | MIT |
 | [`host-mac/`](host-mac) | Mac host sources (built from `apple/project.yml`) | MIT |
 | [`host-pc/`](host-pc) | Linux and Windows host (Python, with a small C helper on Linux) | MIT |
 | [`android-tv/`](android-tv) | Android TV viewer (Gradle, Java 17) | MIT |

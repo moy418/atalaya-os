@@ -17,19 +17,35 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>atalayaos</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>atalayaos</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_atalaya._tcp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Finds Macs running Atalaya on your network.</string>
+	<string>Finds computers running the Atalaya host on your network.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Lets you dictate text to your Mac.</string>
+	<string>Lets you dictate text, or talk through your computer's microphone, when you turn it on.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Turns what you say into text typed on your Mac.</string>
+	<string>Turns what you say into text typed on your computer.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchScreen</key>
