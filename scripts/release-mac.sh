@@ -2,6 +2,7 @@
 # Builds the Mac host as a DMG in dist/. Signs with Developer ID and notarizes when the signing secrets are set
 # (see .github/workflows/release.yml); otherwise ad-hoc (macOS then asks the user to allow it on first open).
 set -euo pipefail
+setopt null_glob
 cd "${0:A:h}/.."
 VERSION=${1:?version}
 PREFIX=${ATALAYA_BUNDLE_PREFIX:-io.github.atalaya-os}
