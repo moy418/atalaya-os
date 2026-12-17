@@ -1,0 +1,108 @@
+<p align="center"><img src="docs/assets/logo.svg" width="112" alt="Logo de Atalaya"></p>
+
+<p align="center"><a href="README.md">English</a> · <b>Español</b></p>
+
+# Atalaya OS
+
+**Tus computadoras, en todas tus pantallas.** Ve y controla una Mac, una PC con Linux o con Windows desde un
+iPhone, iPad, Apple TV o Android TV, en casa o fuera. Código abierto, sin cuentas, sin servidores y cifrado de punta
+a punta.
+
+<p align="center"><img src="docs/assets/overview.svg" width="760" alt="Los visores en iPhone, iPad, Apple TV y Android TV se conectan directo a los hosts en Mac, Linux y Windows"></p>
+
+- **Una pantalla a la medida del aparato.** En una Mac o una PC con Linux, cada teléfono, tableta o tele recibe su
+  propia pantalla virtual de su tamaño: un iPad ve un escritorio con forma de iPad, no un espejo diminuto.
+- **Control de verdad.** Toques, gestos de trackpad, teclados físicos con ⌘⌥⌃⇧, controles de tele y portapapeles en
+  los dos sentidos.
+- **Sonido en los dos sentidos.** Escucha la computadora en tu aparato y, si quieres, usa el micrófono de tu teléfono
+  como micrófono de la computadora.
+- **Agentes de IA con freno de mano.** En la Mac, un servidor MCP deja que agentes como Claude Code usen la
+  computadora mientras tú miras; piden permiso antes y se pausan en cuanto tocas la pantalla.
+- **Privado desde el diseño.** Los aparatos se emparejan con un código de 6 dígitos y hablan directo, cifrados. Nada
+  pasa por un servidor, porque no hay.
+
+> **Beta (v0.1).** Todavía tiene detalles. Por favor [reporta lo que encuentres](CONTRIBUTING.md#reporting-bugs).
+> Problemas de seguridad: [SECURITY.md](SECURITY.md).
+
+*Atalaya*: torre de vigilancia.
+
+## ¿Mi equipo califica para instalar directo?
+
+Si todo lo que usas está en la columna **"Instalar directo"**, sigue [INSTALL.es.md](INSTALL.es.md) tal cual.
+Si algo está en la columna **"Con un agente de IA"**, dale [AGENT-INSTALL.es.md](AGENT-INSTALL.es.md) a un agente de
+programación (Claude Code, Codex, Cursor…): revisa tu sistema y adapta lo que haga falta antes de instalar.
+
+| | Instalar directo (probado) | Con un agente de IA que lo adapte |
+|---|---|---|
+| Host de Mac | macOS 14+ con el Xcode actual (probado con 27.3) | versiones de Xcode más viejas |
+| Host de Linux | Hyprland en Wayland + tarjeta NVIDIA (hecho en Omarchy/Arch) | otras distros (Ubuntu, Fedora…), GNOME/KDE/Sway, X11, tarjetas AMD o Intel |
+| Host de Windows | — (escrito, sin probar) | Windows 10/11 |
+| iPhone / iPad | iOS 17+, compilado desde una Mac con Xcode | — |
+| Apple TV | tvOS 17+, compilado desde una Mac con Xcode | — |
+| Android TV | tele con Android 6+, APK compilado con JDK 17+ y el SDK de Android | otros Android (teléfonos, tabletas, Fire TV) |
+
+## Instalar
+
+- **Descargas listas:** en la página de [Releases](../../releases) (ver el estado de cada una abajo).
+- **A mano:** [INSTALL.es.md](INSTALL.es.md), paso a paso.
+- **Con tu agente de IA:** dale [AGENT-INSTALL.es.md](AGENT-INSTALL.es.md) a Claude Code, Codex, Cursor o el agente
+  que uses; lo instala contigo y te pregunta antes de cualquier cosa que pida tu contraseña o una descarga.
+
+## Míralo primero: modo demo
+
+Los visores de iPhone, iPad y Apple TV tienen una pantalla **Demo** que no necesita computadora ni red: un escritorio
+de ejemplo para probar el puntero, las ventanas y la explicación de los agentes antes de instalar un host. En
+iPhone/iPad toca **Try the demo**; en Apple TV elige **Demo**.
+
+## ¿Qué instalo?
+
+Necesitas un **host** en cada computadora que quieras ver y un **visor** en cada aparato desde el que la quieras usar.
+Cualquier visor funciona con cualquier host, en la combinación que sea. Todos hablan el mismo
+[protocolo](docs/protocolo.md).
+
+| Quiero llegar a… | Instala en esa computadora |
+|---|---|
+| una Mac (macOS 14+) | el host de Atalaya para Mac (app de la barra de menús) |
+| una PC con Linux (Hyprland, Wayland) | el host de Atalaya para Linux (servicio de Python) |
+| una PC con Windows (10/11) | el host de Atalaya para Windows (**beta sin probar**) |
+
+| Quiero usar… | Instala |
+|---|---|
+| iPhone o iPad (iOS 17+) | el visor de Atalaya para iOS |
+| Apple TV (tvOS 17+) | el visor de Atalaya para tvOS |
+| Android TV / Google TV (Android 6+) | el APK del visor de Atalaya |
+
+**¿Fuera de casa?** Pon la computadora y el aparato en [Tailscale](docs/remote-access.es.md) (o cualquier VPN) y
+agrega la computadora por su dirección.
+
+## Cómo funciona
+
+- **Encontrar:** los hosts se anuncian en la red local con Bonjour/mDNS (`_atalaya._tcp`, puerto 47700) y los visores
+  los muestran solos. Lo demás (Tailscale, otras redes) se agrega por nombre o IP.
+- **Emparejar:** la primera vez, el host muestra un **código de 6 dígitos** y tú lo escribes en el visor. Cada lado
+  recuerda la llave de identidad del otro. Si se equivocan muchas veces, el emparejamiento se bloquea un rato.
+- **Transmitir:** video H.264/HEVC y audio Opus, cifrados con llaves de un saludo X25519 (ChaCha20-Poly1305). Los
+  toques, el teclado, el mouse y el control regresan por el mismo camino.
+- **Sin cuentas ni nube:** los aparatos hablan directo. No existe un servidor de Atalaya.
+
+## Estado de la beta
+
+| Pieza | Estado |
+|---|---|
+| Host de Mac | compila y funciona; pantallas virtuales, audio, agentes MCP |
+| Visor de iPhone / iPad | compila; modo demo; pantallas casi todas en español por ahora |
+| Visor de Apple TV | básico (puntero, clic, teclado); solo compilado |
+| Visor de Android TV | compila y pasa sus pruebas; falta probarlo en más teles |
+| Host de Linux | solo Hyprland + NVIDIA |
+| Host de Windows | escrito, **sin probar** |
+| Descargas | DMG de Mac, zip de Windows, tarball de Linux y APK de Android TV en [Releases](../../releases). Mientras no se agreguen las llaves de firma, la app de Mac no está notarizada (macOS pide permitirla una vez) y el APK usa una llave de prueba |
+| Descargas de iPhone / iPad / Apple TV | TestFlight viene pronto; por ahora se compilan |
+
+Detalles técnicos y guías por plataforma (en inglés): [docs/](docs). Compilar todo: [docs/building.md](docs/building.md).
+
+## Licencia
+
+MIT ([LICENSE](LICENSE)), excepto [`mic-mac/`](mic-mac), que es una compilación modificada de
+[BlackHole](https://github.com/ExistentialAudio/BlackHole) y se queda en **GPL-3.0**
+([mic-mac/LICENSE](mic-mac/LICENSE)). El driver es un programa aparte: los hosts solo lo usan como aparato de audio y
+no enlazan su código. Atalaya no está afiliado a Existential Audio.

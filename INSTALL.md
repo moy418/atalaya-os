@@ -1,7 +1,37 @@
+<p><b>English</b> · <a href="INSTALL.es.md">Español</a></p>
+
 # Install Atalaya OS by hand (beta)
 
-There are no ready-made downloads yet (no DMG, TestFlight or APK). In this beta you **build from source**. It takes
-about 30–60 minutes the first time. Want an AI agent to do it for you? Give it [AGENT-INSTALL.md](AGENT-INSTALL.md).
+Two ways, both by hand:
+
+- **Downloads** (quickest): get the files from the [Releases](../../releases) page. What each one needs:
+
+  | File | Install |
+  |---|---|
+  | `Atalaya-Mac-<version>.dmg` (Mac host) | Open it, drag **Atalaya** to Applications, open it. If macOS says it can't check the app: System Settings → Privacy & Security → **Open Anyway**. Then allow Screen Recording and Accessibility (step 1.4 below). |
+  | `Atalaya-Windows-<version>.zip` (Windows host, untested) | Unzip, double-click **Install Atalaya.cmd**, accept the administrator prompt. |
+  | `Atalaya-Linux-<version>.tar.gz` (Linux host) | Extract and run `./install.sh`. It checks your system first. |
+  | `Atalaya-AndroidTV-<version>.apk` | See [step 6](#6-viewer-on-android-tv--google-tv), from `adb connect`. |
+  | iPhone, iPad, Apple TV | Not downloadable yet: TestFlight is coming. Build them from source (steps 4 and 5). |
+
+- **From source** (everything below): about 30–60 minutes the first time.
+
+Want an AI agent to do it for you? Give it [AGENT-INSTALL.md](AGENT-INSTALL.md).
+
+## Does my setup qualify for a direct install?
+
+If everything you use is in the **"Install directly"** column, follow this guide as written.
+If something is in the **"Use an AI agent"** column, give [AGENT-INSTALL.md](AGENT-INSTALL.md) to a coding agent
+(Claude Code, Codex, Cursor…): it will check your system and adapt what's needed before installing.
+
+| | Install directly (tested) | Use an AI agent to adapt |
+|---|---|---|
+| Mac host | macOS 14+ with the current Xcode (tested with 27.3) | older Xcode versions |
+| Linux host | Hyprland on Wayland + NVIDIA GPU (developed on Omarchy/Arch) | other distros (Ubuntu, Fedora…), GNOME/KDE/Sway, X11, AMD or Intel GPUs |
+| Windows host | — (written but untested) | Windows 10/11 |
+| iPhone / iPad | iOS 17+, built from a Mac with Xcode | — |
+| Apple TV | tvOS 17+, built from a Mac with Xcode | — |
+| Android TV | Android 6+ TV, APK built with JDK 17+ and the Android SDK | other Android devices (phones, tablets, Fire TV) |
 
 You need two pieces:
 
@@ -41,8 +71,7 @@ Details and the optional microphone driver: [docs/install-mac.md](docs/install-m
 # Arch / Omarchy example; install the equivalents on your distro
 sudo pacman -S --needed base-devel python wayland ffmpeg wl-clipboard wtype libnotify pipewire opus
 cd host-pc
-make            # native helper + Python venv
-make install    # systemd user service "atalaya-os-host"
+./install.sh    # checks your system, builds and installs the user service "atalaya-os-host"
 ```
 
 Your user needs write access to `/dev/uinput` (for example the `input` group). Details:
@@ -50,14 +79,9 @@ Your user needs write access to `/dev/uinput` (for example the `input` group). D
 
 ## 3. Host on Windows 10/11 (untested)
 
-In PowerShell **as administrator**, inside `host-pc`:
-
-```powershell
-Set-ExecutionPolicy -Scope Process Bypass
-.\windows\install.ps1
-```
-
-Details: [docs/install-windows.md](docs/install-windows.md).
+Double-click `host-pc\windows\Install Atalaya.cmd` and accept the administrator prompt. It installs Python and
+FFmpeg with winget if missing, starts the host when you sign in, and opens the firewall only to your local network and
+Tailscale. Details: [docs/install-windows.md](docs/install-windows.md).
 
 ## 4. Viewer on iPhone or iPad (iOS 17+)
 

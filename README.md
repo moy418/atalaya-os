@@ -1,5 +1,7 @@
 <p align="center"><img src="docs/assets/logo.svg" width="112" alt="Atalaya logo"></p>
 
+<p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
+
 # Atalaya OS
 
 **Your computers, on every screen you own.** See and control a Mac, Linux or Windows computer from an iPhone,
@@ -21,8 +23,24 @@ iPad, Apple TV or Android TV, at home or away. Open source, no accounts, no serv
 
 *Atalaya* is Spanish for a watchtower.
 
+## Does my setup qualify for a direct install?
+
+If everything you use is in the **"Install directly"** column, follow [INSTALL.md](INSTALL.md) as written.
+If something is in the **"Use an AI agent"** column, give [AGENT-INSTALL.md](AGENT-INSTALL.md) to a coding agent
+(Claude Code, Codex, Cursor…): it will check your system and adapt what's needed before installing.
+
+| | Install directly (tested) | Use an AI agent to adapt |
+|---|---|---|
+| Mac host | macOS 14+ with the current Xcode (tested with 27.3) | older Xcode versions |
+| Linux host | Hyprland on Wayland + NVIDIA GPU (developed on Omarchy/Arch) | other distros (Ubuntu, Fedora…), GNOME/KDE/Sway, X11, AMD or Intel GPUs |
+| Windows host | — (written but untested) | Windows 10/11 |
+| iPhone / iPad | iOS 17+, built from a Mac with Xcode | — |
+| Apple TV | tvOS 17+, built from a Mac with Xcode | — |
+| Android TV | Android 6+ TV, APK built with JDK 17+ and the Android SDK | other Android devices (phones, tablets, Fire TV) |
+
 ## Install
 
+- **Ready-made downloads:** on the [Releases](../../releases) page (see what each one needs below).
 - **By hand:** [INSTALL.md](INSTALL.md), step by step (about 30–60 minutes the first time; this beta is built
   from source).
 - **With your AI agent:** give [AGENT-INSTALL.md](AGENT-INSTALL.md) to Claude Code, Codex, Cursor or any coding
@@ -105,7 +123,8 @@ Building everything from source: [docs/building.md](docs/building.md). Regenerat
 | Android TV viewer | builds and passes its tests; not yet tried on many TVs |
 | Linux host | Hyprland + NVIDIA only |
 | Windows host | written, **untested** |
-| Prebuilt downloads (DMG, TestFlight, APK) | coming; build from source for now |
+| Downloads | Mac DMG, Windows zip, Linux tarball and Android TV APK on [Releases](../../releases). Until the maintainer's signing keys are added, the Mac app isn't notarized (macOS asks you to allow it once) and the APK uses a test key |
+| iPhone / iPad / Apple TV downloads | TestFlight coming; build from source for now |
 
 ## License
 

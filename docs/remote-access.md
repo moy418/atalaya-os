@@ -1,3 +1,5 @@
+<p><b>English</b> · <a href="remote-access.es.md">Español</a></p>
+
 # Use Atalaya away from home
 
 Atalaya has no relay server: the viewer must be able to reach the computer's TCP port 47700. The easiest way is

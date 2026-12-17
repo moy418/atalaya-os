@@ -1,3 +1,5 @@
+<p><b>English</b> · <a href="AGENT-INSTALL.es.md">Español</a></p>
+
 # Handout for an AI agent: install Atalaya OS for your user
 
 You are an AI coding agent (Claude Code, Codex, Cursor, Gemini CLI or similar) helping a person install
@@ -34,6 +36,12 @@ The human-readable version of these steps is [INSTALL.md](INSTALL.md); use it as
 - Android: `java -version` (17+), an Android SDK path, `adb version`.
 - Report what's missing and get permission before installing it.
 
+## Step 2b. Prefer the downloads when they fit
+
+If the person's setup is in the "Install directly" column and the [Releases](https://github.com/moy418/atalaya-os/releases)
+page has a file for it (Mac DMG, Windows zip, Linux tarball, Android TV APK), use that instead of building: it is
+faster and needs fewer tools. Build from source for the Apple viewers (no download yet) and for anything you adapt.
+
 ## Step 3. Get the code
 
 ```bash
@@ -59,10 +67,10 @@ For an iPhone/iPad or Apple TV, the person connects the device and trusts the Ma
 `xcodebuild -scheme AtalayaViewer` (or `AtalayaTV`) `-destination 'id=<device id>' -allowProvisioningUpdates build`
 and `xcrun devicectl device install app --device <device id> <path to .app>`. Ask before installing.
 
-**Linux host:** `cd host-pc && make test && make` then, with permission, `make install`.
+**Linux host:** `cd host-pc && make test`, then with permission `./install.sh`.
 Check with `systemctl --user status atalaya-os-host`.
 
-**Windows host:** with permission, in an administrator PowerShell inside `host-pc`: `.\windows\install.ps1`.
+**Windows host:** with permission, double-click `host-pc\windows\Install Atalaya.cmd` (or `.\windows\install.ps1` in an administrator PowerShell inside `host-pc`).
 
 **Android TV viewer:** `cd android-tv`, write `local.properties` (`sdk.dir=…`), then
 `./gradlew :os:testDebugUnitTest :os:assembleRelease`; with permission, `adb install -r os/build/outputs/apk/release/os-release.apk`.
@@ -73,6 +81,29 @@ Check with `systemctl --user status atalaya-os-host`.
 2. The person taps it and types the 6-digit code the computer shows.
 3. If it doesn't appear: add it by IP with **Add by address**; check the firewall (TCP 47700, UDP 5353).
    See [docs/troubleshooting.md](docs/troubleshooting.md).
+
+## Step 4b. When the setup isn't the tested one: adapt it
+
+Tested setups are in the README table ("Does my setup qualify for a direct install?"). For anything else, adapt
+the code on the person's machine, explain each change before making it, and keep changes small. Useful pointers:
+
+- **Linux, other compositor or desktop (GNOME, KDE, Sway, X11):** capture lives in `host-pc/native/linux/atalaya-helper.c`
+  (wlr-screencopy, so it already works on wlroots compositors like Sway; GNOME/KDE need the xdg-desktop-portal
+  ScreenCast + PipeWire path, X11 needs x11grab). Hyprland-only features (virtual output `ATALAYA`, per-device
+  layouts) are in `host-pc/atalaya_host/backends/linux/hypr.py`, `workspace.py`, `profiles.py`, `omarchy.py`: on other
+  desktops, fall back to mirror mode (`"main_mode": "mirror"`, `"workspace_port": 0` in `~/.config/atalaya-os/config.json`).
+- **Linux, AMD or Intel GPU:** the helper opens `h264_nvenc` in `open_encoder()`. Try `h264_vaapi` (AMD/Intel) or
+  `libx264` (software) instead.
+- **Linux, other distros:** same dependencies under other package names (Debian/Ubuntu: `build-essential
+  pkg-config libwayland-dev libavcodec-dev libavutil-dev libswscale-dev wl-clipboard wtype libnotify-bin
+  pipewire-bin libopus0 python3-venv`).
+- **Windows:** `host-pc/atalaya_host/backends/windows.py` and `host-pc/windows/install.ps1` (untested).
+- **Older Xcode:** fix the compile errors it reports (usually newer SwiftUI APIs) behind `if #available` checks.
+
+Always run the tests after a change (`make -C host-pc test`, `swift test` in `apple/Packages/AtalayaKit`,
+`./gradlew :os:testDebugUnitTest` in `android-tv`), and don't change the protocol (`docs/protocolo.md`) unless all
+three implementations change together. If the adaptation works, offer the person to send it upstream as a pull
+request so others can use it.
 
 ## Step 6. Finish
 

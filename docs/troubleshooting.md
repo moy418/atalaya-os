@@ -1,3 +1,5 @@
+<p><b>English</b> · <a href="troubleshooting.es.md">Español</a></p>
+
 # Troubleshooting
 
 | Problem | Try |
@@ -6,6 +8,7 @@
 | "Connection refused" / times out | The host isn't running, or a firewall blocks TCP 47700. Linux: `systemctl --user status atalaya-os-host`. Windows: check the "Atalaya OS Host" firewall rules. |
 | No pairing code appears | Mac: open the menu bar panel. Linux: `~/.local/state/atalaya-os/pairing-code.txt`. Windows: `%APPDATA%\AtalayaOS\pairing-code.txt`. |
 | "Pairing locked" | Too many wrong codes. Mac: menu bar → Unlock pairing. Linux/Windows: `python -m atalaya_host unlock` in the host folder. |
+| Mac: macOS won't open the downloaded app | System Settings → Privacy & Security → **Open Anyway**. |
 | Mac: black screen or no input | Grant Screen Recording and Accessibility, then quit and reopen Atalaya. |
 | Mac: a monitor stays dark after using Atalaya | Quit and reopen Atalaya (it recreates its virtual screen). Turn off "Show viewers the Mac's real screen" if you don't need it. |
 | Linux: no video | The host needs Hyprland and NVENC (NVIDIA). Check `journalctl --user -u atalaya-os-host -f`. |
