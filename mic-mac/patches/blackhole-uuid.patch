@@ -1,0 +1,21 @@
+diff --git a/BlackHole/BlackHole.plist b/BlackHole/BlackHole.plist
+index bcbc8d6..19ad0df 100644
+--- a/BlackHole/BlackHole.plist
++++ b/BlackHole/BlackHole.plist
+@@ -24,14 +24,14 @@
+ 	<string>596</string>
+ 	<key>CFPlugInFactories</key>
+ 	<dict>
+-		<key>e395c745-4eea-4d94-bb92-46224221047c</key>
++		<key>de0b3402-5e84-4523-914f-d9c01a5cb39f</key>
+ 		<string>BlackHole_Create</string>
+ 	</dict>
+ 	<key>CFPlugInTypes</key>
+ 	<dict>
+ 		<key>443ABAB8-E7B3-491A-B985-BEB9187030DB</key>
+ 		<array>
+-			<string>e395c745-4eea-4d94-bb92-46224221047c</string>
++			<string>de0b3402-5e84-4523-914f-d9c01a5cb39f</string>
+ 		</array>
+ 	</dict>
+ </dict>

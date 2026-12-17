@@ -1,0 +1,9 @@
+# One InputEvent per line, in the JSON shape Swift's synthesized Codable produces.
+{"pointerMove":{"x":0.25,"y":0.75}}
+{"pointerButton":{"x":0.5,"y":0.5,"button":"left","down":true,"clickCount":1}}
+{"pointerButton":{"x":0.5,"y":0.5,"button":"left","down":false,"clickCount":1}}
+{"scroll":{"x":0.5,"y":0.5,"dx":0,"dy":0.1}}
+{"key":{"code":8,"down":true,"modifiers":9}}
+{"key":{"code":8,"down":false,"modifiers":9}}
+{"text":{"_0":"hola ñandú 👍"}}
+{"tap":{"x":0.1,"y":0.2,"button":"right","clickCount":2}}

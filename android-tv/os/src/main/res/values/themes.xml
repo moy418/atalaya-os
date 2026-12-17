@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Atalaya" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@drawable/window_bg</item>
+        <item name="android:colorAccent">#4D73D9</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="id" name="home_add_ip" />
+    <item type="id" name="add_connect" />
+    <item type="id" name="add_cancel" />
+    <item type="id" name="add_colon" />
+    <item type="id" name="add_clear" />
+</resources>

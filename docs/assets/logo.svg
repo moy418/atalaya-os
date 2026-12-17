@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs><clipPath id="r"><rect width="1024" height="1024" rx="230"/></clipPath></defs>
+  <g clip-path="url(#r)">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26335A"/><stop offset="1" stop-color="#0E1322"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="512" cy="405" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB547" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#FF6F8E" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#8E7CFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <!-- roof -->
+  <path d="M512 150 L676 318 Q684 330 668 330 L356 330 Q340 330 348 318 Z" fill="#EDF0F6"/>
+  <!-- lantern room -->
+  <rect x="396" y="330" width="232" height="152" fill="#131A2C"/>
+  <rect x="396" y="330" width="30" height="152" fill="#EDF0F6"/>
+  <rect x="598" y="330" width="30" height="152" fill="#EDF0F6"/>
+  <circle cx="512" cy="406" r="50" fill="#FFB547"/>
+  <circle cx="512" cy="406" r="74" fill="none" stroke="#FFB547" stroke-opacity=".35" stroke-width="10"/>
+  <!-- gallery -->
+  <rect x="336" y="482" width="352" height="46" rx="16" fill="#EDF0F6"/>
+  <!-- body -->
+  <path d="M404 528 L620 528 L672 858 L352 858 Z" fill="#EDF0F6"/>
+  <path d="M482 858 L482 760 Q482 730 512 730 Q542 730 542 760 L542 858 Z" fill="#131A2C"/>
+  <rect x="490" y="590" width="44" height="64" rx="22" fill="#131A2C"/>
+  <!-- base -->
+  <rect x="306" y="850" width="412" height="48" rx="18" fill="#EDF0F6"/>
+</g></svg>

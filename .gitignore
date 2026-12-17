@@ -1,0 +1,44 @@
+# macOS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Apple
+apple/Atalaya.xcodeproj/
+apple/build/
+DerivedData/
+.build/
+.swiftpm/
+xcuserdata/
+apple/Config/Local.xcconfig
+
+# Android
+android-tv/.gradle/
+android-tv/**/build/
+android-tv/local.properties
+*.jks
+*.keystore
+signing.properties
+
+# Python host
+host-pc/.venv/
+host-pc/bin/
+host-pc/native/linux/build/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+
+# Mic driver (downloaded / built)
+mic-mac/blackhole/
+mic-mac/build/
+
+# Secrets and pairing data: never in git
+*.key
+*.pem
+*token*
+.env
+pairing-*.png
+pairing-code.txt
+identities/

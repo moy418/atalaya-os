@@ -1,0 +1,12 @@
+# Copy to local.properties (never commit it).
+# Android SDK location (Android Studio fills this in for you):
+# sdk.dir=/path/to/Android/sdk
+
+# Application ID of your build. Use a reverse-DNS name you control.
+atalaya.applicationId=io.github.yourname.atalaya.os
+
+# Release signing (optional). Without it, release builds are signed with the debug key.
+# atalaya.signing.storeFile=/path/to/release.jks
+# atalaya.signing.storePassword=...
+# atalaya.signing.keyAlias=...
+# atalaya.signing.keyPassword=...

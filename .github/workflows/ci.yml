@@ -1,0 +1,46 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  vectors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/check-vectors.sh
+
+  host-pc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: make -C host-pc test
+
+  android-tv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: android-actions/setup-android@v3
+      - working-directory: android-tv
+        run: ./gradlew --no-daemon :os:testDebugUnitTest :os:assembleRelease
+
+  apple:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - working-directory: apple/Packages/AtalayaKit
+        run: swift test
+      - working-directory: apple
+        run: |
+          xcodegen generate
+          xcodebuild -project Atalaya.xcodeproj -scheme AtalayaHost -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -project Atalaya.xcodeproj -scheme AtalayaViewer -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -project Atalaya.xcodeproj -scheme AtalayaTV -destination 'generic/platform=tvOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build

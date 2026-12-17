@@ -1,0 +1,16 @@
+# Entorno y cachés
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+
+# Binarios generados (make)
+bin/atalaya-helper
+native/linux/build/
+
+# Nunca: llaves, emparejamientos ni estado (viven en ~/.config y ~/.local/state, no aquí)
+*.key
+paired-devices.json
+trusted-ips.json
+bin/*.bak*

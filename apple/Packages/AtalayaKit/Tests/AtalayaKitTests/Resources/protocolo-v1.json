@@ -1,0 +1,175 @@
+{
+  "_leeme": "Vectores del protocolo v1 (docs/protocolo.md). Generados con tools/generar-vectores.py. Llaves de PRUEBA, nunca reales. Todo en hex salvo los JSON.",
+  "tipos": {
+    "HELLO": 1,
+    "HELLO_ACK": 2,
+    "AUTH_FAILED": 6,
+    "AUTH": 3,
+    "SESSION_CONFIG": 5,
+    "VIDEO": 10,
+    "AUDIO": 11,
+    "REQUEST_KEYFRAME": 12,
+    "AUDIO_CONTROL": 13,
+    "MIC_AUDIO": 14,
+    "INPUT": 20,
+    "SCREEN_SIZE": 22,
+    "TEXT_FOCUS": 23,
+    "DISPLAY_SCALE": 24,
+    "SYSTEM_ACTION": 25,
+    "CLIPBOARD": 30,
+    "CLIPBOARD_REQUEST": 31,
+    "APP_LIST_REQUEST": 32,
+    "APP_LIST": 33,
+    "FOCUS_APP": 34,
+    "MENU_REQUEST": 35,
+    "MENU_BAR": 36,
+    "MENU_PICK": 37,
+    "FRONT_APP": 38,
+    "LOCK_STATE": 39,
+    "AGENT_STATE": 40,
+    "AGENT_REQUEST": 41,
+    "AGENT_DECISION": 42,
+    "PAUSE": 43,
+    "RESUME": 44,
+    "AGENT_ACTIVITY": 45,
+    "WATCH": 46,
+    "AGENT_SETUP": 47,
+    "RELEASE_CONTROL": 48,
+    "PING": 50,
+    "PONG": 51,
+    "INSTALLED_APPS_REQUEST": 60,
+    "INSTALLED_APPS": 61,
+    "LAUNCH_APP": 62
+  },
+  "marco": {
+    "tipo": 50,
+    "carga_hex": "abcd",
+    "bytes_hex": "0000000232abcd"
+  },
+  "saludo": {
+    "privadas_de_prueba": {
+      "efimera_visor": "0101010101010101010101010101010101010101010101010101010101010101",
+      "efimera_host": "0202020202020202020202020202020202020202020202020202020202020202",
+      "identidad_visor": "0303030303030303030303030303030303030303030303030303030303030303",
+      "identidad_host": "0404040404040404040404040404040404040404040404040404040404040404"
+    },
+    "efimera_visor_pub": "a4e09292b651c278b9772c569f5fa9bb13d906b46ab68c9df9dc2b4409f8a209",
+    "efimera_host_pub": "ce8d3ad1ccb633ec7b70c17814a5c76ecd029685050d344745ba05870e587d59",
+    "identidad_visor_pub": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+    "identidad_host_pub": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+    "transcript": "6174616c6179612d68616e647368616b652d7631a4e09292b651c278b9772c569f5fa9bb13d906b46ab68c9df9dc2b4409f8a209ce8d3ad1ccb633ec7b70c17814a5c76ecd029685050d344745ba05870e587d59ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+    "secreto_x25519": "2ed76ab549b1e73c031eb49c9448f0798aea81b698279a0c3dc3e49fbfc4b953",
+    "firma_host_del_transcript": "e784b2ad978f9d87b6ea33a47a29194a61a0b3032c288e20bf0d68fc953ed7c489b4cd8afd09d83069ce0a1f2ca7eb5df241990a20bf74ba3b7bf27b93b71d04",
+    "llave_c2s": "8642894bb147678a9dae9609eb498306c6a87899eb001b0861cae38051cf3f09",
+    "llave_s2c": "e25bbcff686b10077c9ccbc8bc4181c95ef7d94253b34b01a9286c68af7abb5d",
+    "con_codigo_123456": {
+      "llave_c2s": "66b88729e14d485210c06c9a13c8cdbe7f827e4ecfb63baeb22d134616198711",
+      "llave_s2c": "bbf8815f1a0cae26cba18e00f21ad016e056ebf0480421061305e9312446b29f"
+    }
+  },
+  "cifrado": {
+    "nota": "SecureChannel del visor (envía con c2s). Nonce = 4 ceros + contador u64 BE; AAD = byte de tipo.",
+    "mensajes": [
+      {
+        "contador": 0,
+        "tipo": 20,
+        "claro": "{\"key\":{\"code\":0,\"down\":true,\"modifiers\":8}}",
+        "sellado_hex": "c6db886b0cfdb3a93eb58cfc8b9ace6dd41d2f8dac408f8cfd602914f27f9458c30f40c98895528a0bd483b6078ac4b0882312cea16d0bcb21999016"
+      },
+      {
+        "contador": 1,
+        "tipo": 50,
+        "claro": "",
+        "sellado_hex": "e0f927098c607bc2cd34238dcc210818"
+      }
+    ]
+  },
+  "hello_json": {
+    "version": 1,
+    "deviceName": "Prueba",
+    "ephemeralKey": "pOCSkrZRwni5dyxWn1+puxPZBrRqtoyd+dwrRAn4ogk=",
+    "identityKey": "7UkoxijRwsbq6QM4kFmVYSlZJzpcY/k2NsFGFKyHN9E=",
+    "screenPixelWidth": 2360,
+    "screenPixelHeight": 1640,
+    "maxFPS": 60,
+    "codecs": [
+      "h264",
+      "hevc"
+    ],
+    "density": 2.0,
+    "audioCodecs": [
+      "opus"
+    ],
+    "householdProof": "K1H2HPHJbhwd0JPXvO3B1gkK2d0XQVS/8bEMWWr7Qbg="
+  },
+  "input_json": {
+    "pointerMove": {
+      "pointerMove": {
+        "x": 0.5,
+        "y": 0.25
+      }
+    },
+    "pointerButton": {
+      "pointerButton": {
+        "x": 0.5,
+        "y": 0.25,
+        "button": "left",
+        "down": true,
+        "clickCount": 2
+      }
+    },
+    "scroll": {
+      "scroll": {
+        "x": 0.5,
+        "y": 0.5,
+        "dx": 0.0,
+        "dy": -3.0
+      }
+    },
+    "key": {
+      "key": {
+        "code": 0,
+        "down": true,
+        "modifiers": 8
+      }
+    },
+    "text": {
+      "text": {
+        "_0": "¡hola ñ!"
+      }
+    }
+  },
+  "video_packet": {
+    "keyframe": true,
+    "pts_micros": 1234567,
+    "parametros_hex": [
+      "6742",
+      "68ce"
+    ],
+    "muestra_hex": "0000000165",
+    "bytes_hex": "01000000000012d6870200026742000268ce0000000165"
+  },
+  "audio_packet": {
+    "flags": 0,
+    "seq": 7,
+    "pts_micros": 1234567,
+    "opus_hex": "fcff",
+    "bytes_hex": "0000000007000000000012d687fcff"
+  },
+  "llave_de_la_casa": {
+    "llave_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "efimera_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+    "identidad_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+    "prueba_hello_hex": "3d8e779665ecb22c37ddf8e990aba4af75612ed6b35e87eca48d3b6d4fba3e47",
+    "deck_ts": 1764400000,
+    "deck_header": "1764400000.D2GHjHLEwyLufBtkjkkq5nr8tVuKp8G6kiQWY/eQY6g="
+  },
+  "system_actions": [
+    "closeWindow",
+    "fullscreen",
+    "launcher",
+    "minimize",
+    "nextWorkspace",
+    "prevWorkspace"
+  ]
+}

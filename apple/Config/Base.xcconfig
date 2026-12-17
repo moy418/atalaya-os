@@ -1,0 +1,13 @@
+// Shared build settings for every Apple target. Your own Team ID and bundle ID prefix go in
+// Config/Local.xcconfig (gitignored): copy Config/Local.xcconfig.example.
+
+// Reverse-DNS prefix you own. Targets append .host, .viewer and .tv.
+ATALAYA_BUNDLE_PREFIX = io.github.atalaya-os.dev
+
+// Apple Developer Team ID (Xcode > Settings > Accounts). Empty builds for the simulator without signing.
+DEVELOPMENT_TEAM =
+
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+
+#include? "Local.xcconfig"

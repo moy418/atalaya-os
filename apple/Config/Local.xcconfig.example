@@ -1,0 +1,3 @@
+// Copy to Config/Local.xcconfig (gitignored) and fill in your own values.
+ATALAYA_BUNDLE_PREFIX = com.example.yourname.atalaya
+DEVELOPMENT_TEAM = ABCDE12345

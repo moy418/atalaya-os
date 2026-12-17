@@ -1,0 +1,57 @@
+plugins { id 'com.android.application' }
+
+// Per-developer settings live in local.properties (gitignored) or environment variables:
+//   atalaya.applicationId      (env ATALAYA_APPLICATION_ID)
+//   atalaya.signing.storeFile / storePassword / keyAlias / keyPassword
+//                              (env ATALAYA_SIGNING_STORE_FILE / _STORE_PASSWORD / _KEY_ALIAS / _KEY_PASSWORD)
+def localProps = new Properties()
+def localFile = rootProject.file('local.properties')
+if (localFile.exists()) { localFile.withInputStream { localProps.load(it) } }
+def setting = { String key, String env, String fallback ->
+    def v = localProps.getProperty(key) ?: System.getenv(env)
+    return (v == null || v.trim().isEmpty()) ? fallback : v.trim()
+}
+
+def appId = setting('atalaya.applicationId', 'ATALAYA_APPLICATION_ID', 'io.github.atalaya.os.dev')
+def storeFilePath = setting('atalaya.signing.storeFile', 'ATALAYA_SIGNING_STORE_FILE', null)
+def hasReleaseKey = storeFilePath != null && new File(storeFilePath).exists()
+
+android {
+    namespace 'app.atalaya.tv'
+    compileSdk 36
+    defaultConfig {
+        applicationId appId
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName '0.1.0-beta'
+    }
+    signingConfigs {
+        release {
+            if (hasReleaseKey) {
+                storeFile file(storeFilePath)
+                storePassword setting('atalaya.signing.storePassword', 'ATALAYA_SIGNING_STORE_PASSWORD', '')
+                keyAlias setting('atalaya.signing.keyAlias', 'ATALAYA_SIGNING_KEY_ALIAS', '')
+                keyPassword setting('atalaya.signing.keyPassword', 'ATALAYA_SIGNING_KEY_PASSWORD', '')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig hasReleaseKey ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    packaging { resources { excludes += ['META-INF/versions/**', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'META-INF/LICENSE*', 'META-INF/BCKEY*'] } }
+}
+
+dependencies {
+    implementation project(':uikit')
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.80.2'
+    // JVM tests: the shared protocol vectors (src/test/resources/protocolo-v1.json, from host-pc/tests/vectores)
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+}

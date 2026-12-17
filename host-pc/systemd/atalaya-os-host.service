@@ -1,0 +1,14 @@
+[Unit]
+Description=Atalaya OS host (see and control this computer from your phone, tablet or TV)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+WorkingDirectory=@REPO@
+ExecStart=@REPO@/.venv/bin/python -m atalaya_host run
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target
