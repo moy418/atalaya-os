@@ -22,7 +22,7 @@ from typing import Optional
 from ...audio import opus_available
 from ...config import Settings
 from ..base import AudioSink, Backend, PacketSink, StreamPlan
-from .hypr import BUTTONS, HELPER, WORKSPACE_OUTPUT, Hypr, _lua_str
+from .hypr import BUTTONS, HELPER, WORKSPACE_OUTPUT, Hypr, Sway, _lua_str, use_sway
 from .uinput import UInputKeyboard
 from .processes import AudioCaptureProcess, CaptureProcess, PointerProcess
 from .omarchy import allow_idle, keep_awake, restore_shell_font, set_screen_zoom
@@ -50,7 +50,12 @@ class LinuxBackend(WorkspaceMixin, DeviceProfileMixin, InputMixin, AppsMixin, Ba
 
     def __init__(self, settings: Settings):
         self.settings = settings
-        self.hypr = Hypr()
+        self.hypr = Sway() if use_sway() else Hypr()
+        if isinstance(self.hypr, Sway):
+            log.info("Sway detected: mirror mode only (virtual screens need Hyprland)")
+            # No virtual outputs outside Hyprland: always mirror the main monitor.
+            settings.main_mode = "mirror"
+            settings.workspace_port = 0
         self.capture: Optional[CaptureProcess] = None
         self.audio_capture: Optional[AudioCaptureProcess] = None
         self._audio_sink: Optional[AudioSink] = None

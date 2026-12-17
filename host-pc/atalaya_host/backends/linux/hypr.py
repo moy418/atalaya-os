@@ -1,4 +1,4 @@
-"""Hyprland IPC client and monitor geometry helpers, plus the paths and constants the Linux backend shares."""
+"""Hyprland IPC client (with a Sway stand-in) and monitor geometry helpers, plus the paths and constants the Linux backend shares."""
 from __future__ import annotations
 
 import asyncio
@@ -88,6 +88,56 @@ class Hypr:
 
     async def monitors(self, all_: bool = False) -> list[dict]:
         return await self.json("monitors all" if all_ else "monitors")
+
+
+class Sway:
+    """Minimal stand-in for `Hypr` on other wlroots compositors (Sway and compatible), through `swaymsg`.
+
+    Only what mirror mode needs: the output list. Hyprland-only extras (virtual outputs, on-screen banners,
+    per-device layouts) become no-ops, and the backend switches itself to mirror mode."""
+
+    name = "sway"
+
+    async def _swaymsg(self, *args: str) -> str:
+        proc = await asyncio.create_subprocess_exec("swaymsg", *args, stdout=asyncio.subprocess.PIPE,
+                                                    stderr=asyncio.subprocess.DEVNULL)
+        out, _ = await asyncio.wait_for(proc.communicate(), 5)
+        return out.decode("utf-8", "replace")
+
+    async def request(self, command: str) -> str:
+        log.debug("compositor request ignored on Sway: %s", command[:60])
+        return ""
+
+    async def json(self, what: str):
+        return []
+
+    async def dispatch(self, lua: str) -> str:
+        return await self.request(lua)
+
+    async def eval(self, lua: str) -> str:
+        return await self.request(lua)
+
+    async def monitors(self, all_: bool = False) -> list[dict]:
+        outputs = json.loads(await self._swaymsg("-r", "-t", "get_outputs") or "[]")
+        mons = []
+        for o in outputs:
+            if not o.get("active", True) and not all_:
+                continue
+            mode = o.get("current_mode") or {}
+            rect = o.get("rect") or {}
+            transform = {"normal": 0, "90": 1, "180": 2, "270": 3}.get(str(o.get("transform", "normal")), 0)
+            mons.append({"name": o["name"], "x": rect.get("x", 0), "y": rect.get("y", 0),
+                         "width": mode.get("width", rect.get("width", 0)),
+                         "height": mode.get("height", rect.get("height", 0)),
+                         "scale": o.get("scale", 1) or 1, "transform": transform,
+                         "description": f'{o.get("make", "")} {o.get("model", "")}'.strip(),
+                         "dpmsStatus": o.get("power", o.get("dpms", True))})
+        return mons
+
+
+def use_sway() -> bool:
+    """True on Sway (or another compositor that speaks swaymsg) when Hyprland isn't running."""
+    return bool(os.environ.get("SWAYSOCK")) and not os.environ.get("HYPRLAND_INSTANCE_SIGNATURE")
 
 
 def logical_box(m: dict) -> tuple[float, float, float, float]:

@@ -27,7 +27,7 @@ Codex, Cursor…): revisa tu sistema y adapta lo necesario antes de instalar.
 | | Instalar directo (probado) | Con un agente de IA que lo adapte |
 |---|---|---|
 | Host de Mac | macOS 14+ con el Xcode actual (probado con 27.3) | versiones de Xcode más viejas |
-| Host de Linux | Hyprland en Wayland + tarjeta NVIDIA (hecho en Omarchy/Arch) | otras distros (Ubuntu, Fedora…), GNOME/KDE/Sway, X11, tarjetas AMD o Intel |
+| Host de Linux | Hyprland (completo: pantallas virtuales) o Sway (espejo), cualquier tarjeta: NVENC en NVIDIA, si no x264 por software. Probado en Omarchy/Arch y Ubuntu 24.04 | GNOME, KDE, X11, otros compositores |
 | Host de Windows | — (escrito, sin probar) | Windows 10/11 |
 | iPhone / iPad | iOS 17+, compilado desde una Mac con Xcode | — |
 | Apple TV | tvOS 17+, compilado desde una Mac con Xcode | — |
@@ -65,11 +65,14 @@ Accounts (sirve uno gratis).
 
 Detalles y el driver opcional del micrófono: [docs/install-mac.md](docs/install-mac.md).
 
-## 2. Host en Linux (solo Hyprland + NVIDIA en esta beta)
+## 2. Host en Linux (Hyprland o Sway)
 
 ```bash
-# Ejemplo para Arch / Omarchy; en otra distro instala los equivalentes
+# Arch / Omarchy
 sudo pacman -S --needed base-devel python wayland ffmpeg wl-clipboard wtype libnotify pipewire opus
+# Ubuntu / Debian
+sudo apt install build-essential pkg-config libwayland-dev libavcodec-dev libavutil-dev libswscale-dev \
+  wl-clipboard wtype libnotify-bin pipewire-bin libopus0 python3-venv
 cd host-pc
 ./install.sh    # revisa tu sistema, compila e instala el servicio "atalaya-os-host"
 ```

@@ -35,7 +35,7 @@ programación (Claude Code, Codex, Cursor…): revisa tu sistema y adapta lo que
 | | Instalar directo (probado) | Con un agente de IA que lo adapte |
 |---|---|---|
 | Host de Mac | macOS 14+ con el Xcode actual (probado con 27.3) | versiones de Xcode más viejas |
-| Host de Linux | Hyprland en Wayland + tarjeta NVIDIA (hecho en Omarchy/Arch) | otras distros (Ubuntu, Fedora…), GNOME/KDE/Sway, X11, tarjetas AMD o Intel |
+| Host de Linux | Hyprland (completo: pantallas virtuales) o Sway (espejo), cualquier tarjeta: NVENC en NVIDIA, si no x264 por software. Probado en Omarchy/Arch y Ubuntu 24.04 | GNOME, KDE, X11, otros compositores |
 | Host de Windows | — (escrito, sin probar) | Windows 10/11 |
 | iPhone / iPad | iOS 17+, compilado desde una Mac con Xcode | — |
 | Apple TV | tvOS 17+, compilado desde una Mac con Xcode | — |
@@ -53,6 +53,9 @@ programación (Claude Code, Codex, Cursor…): revisa tu sistema y adapta lo que
 Los visores de iPhone, iPad y Apple TV tienen una pantalla **Demo** que no necesita computadora ni red: un escritorio
 de ejemplo para probar el puntero, las ventanas y la explicación de los agentes antes de instalar un host. En
 iPhone/iPad toca **Try the demo**; en Apple TV elige **Demo**.
+
+<p align="center"><img src="docs/assets/demo-linux-host.png" width="720" alt="Un escritorio de Linux (Sway) tal como lo recibe y decodifica un visor de Atalaya"></p>
+<p align="center"><sub>Un cuadro real que recibió un visor de Atalaya desde el host de Linux: Sway en Ubuntu 24.04, H.264 por software, emparejado con un código de 6 dígitos.</sub></p>
 
 ## ¿Qué instalo?
 
@@ -93,7 +96,7 @@ agrega la computadora por su dirección.
 | Visor de iPhone / iPad | compila; modo demo; pantallas casi todas en español por ahora |
 | Visor de Apple TV | básico (puntero, clic, teclado); solo compilado |
 | Visor de Android TV | compila y pasa sus pruebas; falta probarlo en más teles |
-| Host de Linux | solo Hyprland + NVIDIA |
+| Host de Linux | Hyprland (pantallas virtuales) o Sway (espejo); codificación por hardware o software. Emparejamiento y video probados de punta a punta en Ubuntu 24.04 + Sway |
 | Host de Windows | escrito, **sin probar** |
 | Descargas | DMG de Mac, zip de Windows, tarball de Linux y APK de Android TV en [Releases](../../releases). Mientras no se agreguen las llaves de firma, la app de Mac no está notarizada (macOS pide permitirla una vez) y el APK usa una llave de prueba |
 | Descargas de iPhone / iPad / Apple TV | TestFlight viene pronto; por ahora se compilan |

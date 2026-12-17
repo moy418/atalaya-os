@@ -281,9 +281,14 @@ static int arm_next_frame(struct capture *c, uint64_t *next_due, uint64_t interv
     return 0;
 }
 
+static int open_software_encoder(struct capture *c);
+
+/* NVENC (NVIDIA) first; without it, software x264 (any GPU, more CPU). ATALAYA_ENCODER=x264 forces software. */
 static int open_encoder(struct capture *c) {
+    const char *want = getenv("ATALAYA_ENCODER");
+    if (want && strcmp(want, "x264") == 0) return open_software_encoder(c);
     const AVCodec *codec = avcodec_find_encoder_by_name("h264_nvenc");
-    if (!codec) { LOG("h264_nvenc not available in this libavcodec"); return -1; }
+    if (!codec) { LOG("h264_nvenc not available in this libavcodec: using x264"); return open_software_encoder(c); }
     AVCodecContext *e = avcodec_alloc_context3(codec);
     e->width = c->width;
     e->height = c->height;
@@ -311,7 +316,45 @@ static int open_encoder(struct capture *c) {
     av_dict_set(&o, "aud", "0", 0);
     int r = avcodec_open2(e, codec, &o);
     av_dict_free(&o);
-    if (r < 0) { LOG("could not open h264_nvenc: %s", av_err2str(r)); avcodec_free_context(&e); return -1; }
+    if (r < 0) {
+        LOG("could not open h264_nvenc (%s): using x264", av_err2str(r));
+        avcodec_free_context(&e);
+        return open_software_encoder(c);
+    }
+    c->enc = e;
+    c->pkt = av_packet_alloc();
+    return 0;
+}
+
+/* Software H.264 (libx264): no GPU needed. Same stream shape as NVENC (no B-frames, IDR on request). */
+static int open_software_encoder(struct capture *c) {
+    const AVCodec *codec = avcodec_find_encoder_by_name("libx264");
+    if (!codec) { LOG("libx264 not available in this libavcodec either"); return -1; }
+    AVCodecContext *e = avcodec_alloc_context3(codec);
+    e->width = c->width;
+    e->height = c->height;
+    e->time_base = (AVRational){1, 1000000};
+    e->framerate = (AVRational){c->fps, 1};
+    e->pix_fmt = AV_PIX_FMT_NV12;
+    e->bit_rate = c->bitrate;
+    e->rc_max_rate = c->bitrate * 3 / 2;
+    e->rc_buffer_size = (int)(c->bitrate / 4);
+    e->gop_size = c->fps * 600;
+    e->max_b_frames = 0;
+    e->thread_count = 0;
+    e->color_range = AVCOL_RANGE_MPEG;
+    e->colorspace = AVCOL_SPC_BT709;
+    e->color_primaries = AVCOL_PRI_BT709;
+    e->color_trc = AVCOL_TRC_BT709;
+    AVDictionary *o = NULL;
+    av_dict_set(&o, "preset", "ultrafast", 0);
+    av_dict_set(&o, "tune", "zerolatency", 0);
+    av_dict_set(&o, "forced-idr", "1", 0);
+    av_dict_set(&o, "profile", "high", 0);
+    int r = avcodec_open2(e, codec, &o);
+    av_dict_free(&o);
+    if (r < 0) { LOG("could not open libx264: %s", av_err2str(r)); avcodec_free_context(&e); return -1; }
+    LOG("encoding with libx264 (software)");
     c->enc = e;
     c->pkt = av_packet_alloc();
     return 0;

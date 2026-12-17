@@ -27,7 +27,7 @@ If something is in the **"Use an AI agent"** column, give [AGENT-INSTALL.md](AGE
 | | Install directly (tested) | Use an AI agent to adapt |
 |---|---|---|
 | Mac host | macOS 14+ with the current Xcode (tested with 27.3) | older Xcode versions |
-| Linux host | Hyprland on Wayland + NVIDIA GPU (developed on Omarchy/Arch) | other distros (Ubuntu, Fedora…), GNOME/KDE/Sway, X11, AMD or Intel GPUs |
+| Linux host | Hyprland (full: virtual screens) or Sway (mirror), any GPU: NVENC on NVIDIA, otherwise software x264. Tested on Omarchy/Arch and Ubuntu 24.04 | GNOME, KDE, X11, other compositors |
 | Windows host | — (written but untested) | Windows 10/11 |
 | iPhone / iPad | iOS 17+, built from a Mac with Xcode | — |
 | Apple TV | tvOS 17+, built from a Mac with Xcode | — |
@@ -65,11 +65,14 @@ Needs: the current Xcode (developed and tested with Xcode 27.3; older versions m
 
 Details and the optional microphone driver: [docs/install-mac.md](docs/install-mac.md).
 
-## 2. Host on Linux (Hyprland + NVIDIA only in this beta)
+## 2. Host on Linux (Hyprland or Sway)
 
 ```bash
-# Arch / Omarchy example; install the equivalents on your distro
+# Arch / Omarchy
 sudo pacman -S --needed base-devel python wayland ffmpeg wl-clipboard wtype libnotify pipewire opus
+# Ubuntu / Debian
+sudo apt install build-essential pkg-config libwayland-dev libavcodec-dev libavutil-dev libswscale-dev \
+  wl-clipboard wtype libnotify-bin pipewire-bin libopus0 python3-venv
 cd host-pc
 ./install.sh    # checks your system, builds and installs the user service "atalaya-os-host"
 ```

@@ -22,8 +22,8 @@ en su teléfono, tableta o tele. Es una beta. La versión para humanos de estos 
 
 ## Paso 1. Pregúntale a la persona
 
-1. ¿Qué computadoras quiere alcanzar? (Mac / Linux / Windows; en Linux confirma si es Hyprland + NVIDIA, lo único
-   probado en esta beta.)
+1. ¿Qué computadoras quiere alcanzar? (Mac / Linux / Windows; en Linux, qué compositor usa: Hyprland y Sway se
+   instalan directo; lo demás hay que adaptarlo.)
 2. ¿Desde qué aparatos las va a ver? (iPhone, iPad, Apple TV, Android TV.)
 3. ¿Hay una Mac con Xcode? (Hace falta para todos los visores de Apple y para el host de Mac.)
 4. ¿Tiene un Apple ID o un Team ID de Apple Developer para firmar? (Sirve un Apple ID gratis; las apps duran 7 días.)
@@ -83,13 +83,13 @@ Los equipos probados están en la tabla del README ("¿Mi equipo califica para i
 adapta el código en la máquina de la persona, explica cada cambio antes de hacerlo y mantenlo chico. Pistas:
 
 - **Linux con otro compositor o escritorio (GNOME, KDE, Sway, X11):** la captura vive en
-  `host-pc/native/linux/atalaya-helper.c` (wlr-screencopy, así que ya sirve en compositores wlroots como Sway; GNOME/KDE
+  `host-pc/native/linux/atalaya-helper.c` (wlr-screencopy: Hyprland y Sway funcionan directo, Sway solo en espejo; GNOME/KDE
   necesitan el portal ScreenCast de xdg-desktop-portal con PipeWire, y X11 necesita x11grab). Lo que solo existe en
   Hyprland (la salida virtual `ATALAYA`, el acomodo por aparato) está en
   `host-pc/atalaya_host/backends/linux/hypr.py`, `workspace.py`, `profiles.py` y `omarchy.py`: en otros escritorios usa
   el modo espejo (`"main_mode": "mirror"`, `"workspace_port": 0` en `~/.config/atalaya-os/config.json`).
-- **Linux con tarjeta AMD o Intel:** el helper abre `h264_nvenc` en `open_encoder()`. Prueba `h264_vaapi` (AMD/Intel)
-  o `libx264` (por software).
+- **Linux con tarjeta AMD o Intel:** funciona tal cual: sin NVENC el helper usa `libx264` por software
+  (`ATALAYA_ENCODER=x264` lo fuerza). Para gastar menos CPU puedes agregar `h264_vaapi` en `open_encoder()`.
 - **Otras distros de Linux:** las mismas dependencias con otros nombres (Debian/Ubuntu: `build-essential pkg-config
   libwayland-dev libavcodec-dev libavutil-dev libswscale-dev wl-clipboard wtype libnotify-bin pipewire-bin libopus0
   python3-venv`).

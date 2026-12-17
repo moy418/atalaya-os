@@ -1,15 +1,19 @@
 #!/usr/bin/env bash
 # Atalaya OS host for Linux (beta): checks the supported setup, builds and installs the user service.
-# Supported directly: Hyprland on Wayland with an NVIDIA GPU. Anything else: see AGENT-INSTALL.md.
+# Supported directly: Hyprland (full) or Sway (mirror) on Wayland; NVENC on NVIDIA, software x264 otherwise.
+# Anything else (GNOME, KDE, X11): see AGENT-INSTALL.md.
 set -euo pipefail
 cd "$(dirname "$0")"
 ok=1
-[[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]] || { echo "✗ Hyprland is not running (this beta needs Hyprland on Wayland)."; ok=0; }
-command -v nvidia-smi >/dev/null || { echo "✗ No NVIDIA driver found (this beta encodes with NVENC)."; ok=0; }
-for c in python3 make gcc pkg-config wayland-scanner wl-copy wtype notify-send pw-cli; do
+if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then echo "✓ Hyprland: full support (virtual screens per device)."
+elif [[ -n "${SWAYSOCK:-}" ]]; then echo "✓ Sway: mirror of the main monitor (virtual screens need Hyprland)."
+else echo "✗ Neither Hyprland nor Sway is running (this beta supports those two Wayland compositors)."; ok=0; fi
+command -v nvidia-smi >/dev/null && echo "✓ NVIDIA: hardware encoding (NVENC)." || echo "· No NVIDIA GPU: the CPU will encode the video (software x264)."
+for c in python3 make gcc pkg-config wayland-scanner wl-copy wtype notify-send; do
   command -v "$c" >/dev/null || { echo "✗ Missing: $c"; ok=0; }
 done
 pkg-config --exists libavcodec libswscale wayland-client 2>/dev/null || { echo "✗ Missing FFmpeg/Wayland development libraries."; ok=0; }
+command -v pw-cli >/dev/null || echo "· No PipeWire tools (pw-cli): sound and the viewer's microphone will be off."
 [[ -w /dev/uinput ]] || echo "! /dev/uinput is not writable: typing won't work until your user can write it (e.g. the 'input' group)."
 if [[ $ok == 0 ]]; then
   echo

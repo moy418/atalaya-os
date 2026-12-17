@@ -7,7 +7,7 @@ Start with the [README](https://github.com/moy418/atalaya-os#readme). This is a 
 |---|---|---|
 | `Atalaya-Mac-*.dmg` | Mac host (macOS 14+) | Open the DMG, drag Atalaya to Applications, open it, allow Screen Recording and Accessibility. If macOS says it can't check the app: System Settings → Privacy & Security → Open Anyway. |
 | `Atalaya-Windows-*.zip` | Windows host (10/11, **untested**) | Unzip, double-click **Install Atalaya.cmd**, accept the administrator prompt. |
-| `Atalaya-Linux-*.tar.gz` | Linux host (Hyprland + NVIDIA) | Extract, run `./install.sh`. Other setups: use an AI agent with AGENT-INSTALL.md. |
+| `Atalaya-Linux-*.tar.gz` | Linux host (Hyprland or Sway, any GPU) | Extract, run `./install.sh`. Other setups: use an AI agent with AGENT-INSTALL.md. |
 | `Atalaya-AndroidTV-*.apk` | Android TV viewer | `adb install` or "Send files to TV", then allow the install. |
 | iPhone / iPad / Apple TV | viewers | TestFlight link in the README (when available), or build from source (INSTALL.md). |
 
@@ -22,6 +22,6 @@ Ve y controla tu Mac, PC con Linux o con Windows desde un iPhone, iPad, Apple TV
 |---|---|---|
 | `Atalaya-Mac-*.dmg` | host de Mac (macOS 14+) | Abre el DMG, arrastra Atalaya a Aplicaciones, ábrela y permite Grabación de pantalla y Accesibilidad. Si macOS dice que no puede verificarla: Ajustes del Sistema → Privacidad y seguridad → Abrir de todos modos. |
 | `Atalaya-Windows-*.zip` | host de Windows (10/11, **sin probar**) | Descomprime, doble clic en **Install Atalaya.cmd** y acepta el permiso de administrador. |
-| `Atalaya-Linux-*.tar.gz` | host de Linux (Hyprland + NVIDIA) | Descomprime y corre `./install.sh`. Otros sistemas: usa un agente de IA con AGENT-INSTALL.es.md. |
+| `Atalaya-Linux-*.tar.gz` | host de Linux (Hyprland o Sway, cualquier tarjeta) | Descomprime y corre `./install.sh`. Otros sistemas: usa un agente de IA con AGENT-INSTALL.es.md. |
 | `Atalaya-AndroidTV-*.apk` | visor de Android TV | `adb install` o "Enviar archivos a la TV", y permite la instalación. |
 | iPhone / iPad / Apple TV | visores | Enlace de TestFlight en el README (cuando esté), o compilar (INSTALL.es.md). |

@@ -32,7 +32,7 @@ If something is in the **"Use an AI agent"** column, give [AGENT-INSTALL.md](AGE
 | | Install directly (tested) | Use an AI agent to adapt |
 |---|---|---|
 | Mac host | macOS 14+ with the current Xcode (tested with 27.3) | older Xcode versions |
-| Linux host | Hyprland on Wayland + NVIDIA GPU (developed on Omarchy/Arch) | other distros (Ubuntu, Fedora…), GNOME/KDE/Sway, X11, AMD or Intel GPUs |
+| Linux host | Hyprland (full: virtual screens) or Sway (mirror), any GPU: NVENC on NVIDIA, otherwise software x264. Tested on Omarchy/Arch and Ubuntu 24.04 | GNOME, KDE, X11, other compositors |
 | Windows host | — (written but untested) | Windows 10/11 |
 | iPhone / iPad | iOS 17+, built from a Mac with Xcode | — |
 | Apple TV | tvOS 17+, built from a Mac with Xcode | — |
@@ -51,6 +51,9 @@ If something is in the **"Use an AI agent"** column, give [AGENT-INSTALL.md](AGE
 The iPhone, iPad and Apple TV viewers have a **Demo** screen that needs no computer and no network: a sample desktop where you can try the
 pointer, windows and the AI-agent explainer before installing a host. On iPhone/iPad tap **Try the demo**; on
 Apple TV pick **Demo**.
+
+<p align="center"><img src="docs/assets/demo-linux-host.png" width="720" alt="A Linux desktop (Sway) as received and decoded by an Atalaya viewer"></p>
+<p align="center"><sub>A real frame received by an Atalaya viewer from the Linux host: Sway on Ubuntu 24.04, software H.264, paired with a 6-digit code.</sub></p>
 
 ## What do I install?
 
@@ -121,7 +124,7 @@ Building everything from source: [docs/building.md](docs/building.md). Regenerat
 | iPhone / iPad viewer | builds; demo mode; UI mostly in Spanish for now |
 | Apple TV viewer | basic (pointer, click, keyboard); compile-tested |
 | Android TV viewer | builds and passes its tests; not yet tried on many TVs |
-| Linux host | Hyprland + NVIDIA only |
+| Linux host | Hyprland (virtual screens) or Sway (mirror); hardware or software encoding. Pairing and streaming tested end to end on Ubuntu 24.04 + Sway |
 | Windows host | written, **untested** |
 | Downloads | Mac DMG, Windows zip, Linux tarball and Android TV APK on [Releases](../../releases). Until the maintainer's signing keys are added, the Mac app isn't notarized (macOS asks you to allow it once) and the APK uses a test key |
 | iPhone / iPad / Apple TV downloads | TestFlight coming; build from source for now |

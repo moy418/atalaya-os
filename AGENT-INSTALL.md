@@ -22,8 +22,8 @@ The human-readable version of these steps is [INSTALL.md](INSTALL.md); use it as
 
 ## Step 1. Ask the person
 
-1. Which computers should be reachable? (Mac / Linux / Windows; on Linux, confirm Hyprland + NVIDIA, the only
-   supported setup in this beta.)
+1. Which computers should be reachable? (Mac / Linux / Windows; on Linux, which compositor: Hyprland and Sway are
+   supported directly; anything else needs adapting.)
 2. Which devices will they watch from? (iPhone, iPad, Apple TV, Android TV.)
 3. Is there a Mac with Xcode? (Needed for every Apple viewer and for the Mac host.)
 4. Do they have an Apple ID / Apple Developer Team ID to sign with? (A free Apple ID works; apps then last 7 days.)
@@ -88,12 +88,12 @@ Tested setups are in the README table ("Does my setup qualify for a direct insta
 the code on the person's machine, explain each change before making it, and keep changes small. Useful pointers:
 
 - **Linux, other compositor or desktop (GNOME, KDE, Sway, X11):** capture lives in `host-pc/native/linux/atalaya-helper.c`
-  (wlr-screencopy, so it already works on wlroots compositors like Sway; GNOME/KDE need the xdg-desktop-portal
+  (wlr-screencopy: Hyprland and Sway work directly, mirror-only on Sway; GNOME/KDE need the xdg-desktop-portal
   ScreenCast + PipeWire path, X11 needs x11grab). Hyprland-only features (virtual output `ATALAYA`, per-device
   layouts) are in `host-pc/atalaya_host/backends/linux/hypr.py`, `workspace.py`, `profiles.py`, `omarchy.py`: on other
   desktops, fall back to mirror mode (`"main_mode": "mirror"`, `"workspace_port": 0` in `~/.config/atalaya-os/config.json`).
-- **Linux, AMD or Intel GPU:** the helper opens `h264_nvenc` in `open_encoder()`. Try `h264_vaapi` (AMD/Intel) or
-  `libx264` (software) instead.
+- **Linux, AMD or Intel GPU:** works as is: without NVENC the helper falls back to software `libx264`
+  (`ATALAYA_ENCODER=x264` forces it). For lower CPU use you can add `h264_vaapi` in `open_encoder()`.
 - **Linux, other distros:** same dependencies under other package names (Debian/Ubuntu: `build-essential
   pkg-config libwayland-dev libavcodec-dev libavutil-dev libswscale-dev wl-clipboard wtype libnotify-bin
   pipewire-bin libopus0 python3-venv`).

@@ -1,19 +1,23 @@
 # Install the Atalaya host on Linux
 
-> **Beta scope:** the Linux host currently supports **Hyprland (Wayland, wlroots protocols) with an NVIDIA GPU**
-> (hardware H.264 with NVENC). It's developed on Omarchy. GNOME, KDE, X11 and AMD/Intel encoders are not
-> supported yet; contributions welcome.
+> **Beta scope:** Wayland with **Hyprland** (everything, including virtual screens sized to each device) or
+> **Sway** (mirror of the main monitor). Video uses NVENC on NVIDIA GPUs and software x264 everywhere else.
+> Developed on Omarchy (Hyprland + NVIDIA); pairing and streaming also tested on Ubuntu 24.04 with Sway and
+> software encoding. GNOME, KDE and X11 aren't supported yet: an AI agent can adapt them (AGENT-INSTALL.md).
 
 ## 1. Requirements
 
-- Hyprland session, NVIDIA driver with NVENC.
+- A Hyprland or Sway session. NVIDIA with NVENC is optional (faster); without it the CPU encodes.
 - Python 3.10+ with `venv`.
 - Build tools for the small native helper: `gcc`, `make`, `pkg-config`, `wayland-scanner`, FFmpeg development
-  libraries (`libavcodec`, `libavutil`, `libswscale`) built with `h264_nvenc`.
+  libraries (`libavcodec`, `libavutil`, `libswscale`) with `libx264` (and `h264_nvenc` for NVIDIA).
 - Runtime tools: `wl-clipboard` (`wl-copy`, `wl-paste`), `wtype`, `libnotify` (`notify-send`), PipeWire
   (`pw-cli`, `pw-cat`, `pw-link`, `wpctl`), `libopus`.
 - Write access to `/dev/uinput` for the virtual keyboard (usually: add yourself to the `input` group, or a udev
   rule, then log out and in).
+
+Ubuntu / Debian: `sudo apt install build-essential pkg-config libwayland-dev libavcodec-dev libavutil-dev
+libswscale-dev wl-clipboard wtype libnotify-bin pipewire-bin libopus0 python3-venv`
 
 Arch / Omarchy example:
 
@@ -26,8 +30,7 @@ sudo pacman -S --needed base-devel python wayland ffmpeg wl-clipboard wtype libn
 ```bash
 git clone https://github.com/<owner>/atalaya.git
 cd atalaya/host-pc
-make             # builds bin/atalaya-helper and the Python venv (downloads cryptography + zeroconf from PyPI)
-make install     # creates ~/.config/atalaya-os/config.json and starts the systemd user service
+./install.sh     # checks the system, builds the helper and venv (PyPI: cryptography, zeroconf), installs the service
 ```
 
 Check it: `systemctl --user status atalaya-os-host` · logs: `journalctl --user -u atalaya-os-host -f`.
