@@ -2,6 +2,11 @@ import Foundation
 import AVFoundation
 import AtalayaKit
 
+#if os(tvOS)
+/// The TV has no microphone to send: the player only needs to know it is never active.
+enum MicStreamer { static let active = false }
+#endif
+
 // MARK: - Audio (Opus 48 kHz estéreo, cuadros de 20 ms)
 
 /// Decodifica Opus con AVAudioConverter y lo toca con AVAudioEngine. Arranca con ~60 ms en cola;
