@@ -1,0 +1,4 @@
+cryptography>=42
+zeroconf>=0.130
+av>=12
+pygame-ce>=2.4

@@ -14,7 +14,7 @@
 # Atalaya OS
 
 **Tus computadoras, en todas tus pantallas.** Ve y controla una Mac, una PC con Linux o con Windows desde un
-iPhone, iPad, teléfono o tablet Android, Apple TV o Android TV, en casa o fuera. Código abierto, sin cuentas, sin servidores y cifrado de punta
+iPhone, iPad, teléfono o tablet Android, Apple TV, Android TV u otra computadora, en casa o fuera. Código abierto, sin cuentas, sin servidores y cifrado de punta
 a punta.
 
 <p align="center"><img src="docs/assets/overview.svg" width="760" alt="Los visores en iPhone, iPad, Apple TV y Android TV se conectan directo a los hosts en Mac, Linux y Windows"></p>
@@ -49,6 +49,7 @@ programación (Claude Code, Codex, Cursor…): revisa tu sistema y adapta lo que
 | iPhone / iPad | iOS 17+: [TestFlight](https://testflight.apple.com/join/Z4QnVpJd), o compilado desde una Mac con Xcode | — |
 | Apple TV | tvOS 17+, compilado desde una Mac con Xcode | — |
 | Android TV | tele con Android 6+: el APK de Releases | Fire TV |
+| Windows, Linux o Mac (visor) | El visor de escritorio de Releases (nuevo) | otros procesadores (Linux/Windows ARM) |
 | Teléfono / tablet Android | Android 6+, el mismo APK: el toque funciona como trackpad (nuevo, aún sin probar en muchos teléfonos) | — |
 
 ## Instalar
@@ -83,6 +84,7 @@ Cualquier visor funciona con cualquier host, en la combinación que sea. Todos h
 |---|---|
 | iPhone o iPad (iOS 17+) | el visor de Atalaya para iOS |
 | Apple TV (tvOS 17+) | el visor de Atalaya para tvOS |
+| una computadora con Windows, Linux o Mac | Atalaya Viewer (escritorio), ver [docs/install-desktop-viewer.es.md](docs/install-desktop-viewer.es.md) |
 | Teléfono, tablet o tele Android (Android 6+) | el APK del visor de Atalaya |
 
 **Recomendado: teclado y mouse.** El toque funciona, pero para trabajar en serio conecta un teclado y un mouse,
@@ -93,6 +95,7 @@ Bluetooth o de cable, al aparato desde el que ves:
 | iPad | ✅ | ✅ |
 | iPhone | ✅ | — (usa el toque) |
 | Teléfono, tablet o tele Android | ✅ | ✅ |
+| Windows, Linux o Mac (visor de escritorio) | ✅ el tuyo | ✅ el tuyo |
 | Apple TV | — (usa el control) | — |
 
 **¿Fuera de casa?** Pon la computadora y el aparato en [Tailscale](docs/remote-access.es.md) (o cualquier VPN) y

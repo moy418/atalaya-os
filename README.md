@@ -14,7 +14,7 @@
 # Atalaya OS
 
 **Your computers, on every screen you own.** See and control a Mac, Linux or Windows computer from an iPhone,
-iPad, Android phone or tablet, Apple TV or Android TV, at home or away. Open source, no accounts, no servers, end-to-end encrypted.
+iPad, Android phone or tablet, Apple TV, Android TV or another computer, at home or away. Open source, no accounts, no servers, end-to-end encrypted.
 
 <p align="center"><img src="docs/assets/overview.svg" width="760" alt="Viewers on iPhone, iPad, Apple TV and Android TV connect directly to hosts on Mac, Linux and Windows"></p>
 
@@ -46,6 +46,7 @@ If something is in the **"Use an AI agent"** column, give [AGENT-INSTALL.md](AGE
 | iPhone / iPad | iOS 17+: [TestFlight](https://testflight.apple.com/join/Z4QnVpJd), or built from a Mac with Xcode | — |
 | Apple TV | tvOS 17+, built from a Mac with Xcode | — |
 | Android TV | Android 6+ TV: the APK from Releases | Fire TV |
+| Windows, Linux or Mac (viewer) | The desktop viewer from Releases (new) | other CPUs (ARM Linux/Windows) |
 | Android phone / tablet | Android 6+, same APK: touch works as a trackpad (new, not yet tried on many phones) | — |
 
 ## Install
@@ -79,6 +80,7 @@ You need one **host** on each computer you want to reach, and one **viewer** on 
 |---|---|---|
 | iPhone or iPad (iOS 17+) | Atalaya viewer for iOS | [docs/install-iphone-ipad.md](docs/install-iphone-ipad.md) |
 | Apple TV (tvOS 17+) | Atalaya viewer for tvOS | [docs/install-apple-tv.md](docs/install-apple-tv.md) |
+| Windows, Linux or Mac computer | Atalaya Viewer (desktop) | [viewer-desktop/README.md](viewer-desktop/README.md) |
 | Android phone, tablet or TV (Android 6+) | Atalaya viewer APK | [docs/install-android-tv.md](docs/install-android-tv.md) |
 
 Any viewer works with any host, in any mix: one Mac and an iPad, or a Mac, a Linux PC and a Windows PC with an
@@ -92,6 +94,7 @@ mouse to the device you watch from:
 | iPad | ✅ | ✅ |
 | iPhone | ✅ | — (use touch) |
 | Android phone, tablet or TV | ✅ | ✅ |
+| Windows, Linux or Mac (desktop viewer) | ✅ your own | ✅ your own |
 | Apple TV | — (use the remote) | — |
 
 **Away from home?** Put the computer and the device on [Tailscale](docs/remote-access.md) (or any VPN) and add
@@ -130,6 +133,7 @@ the agent takes control** (approve from an iPhone or iPad viewer; the Android an
 | [`host-mac/`](host-mac) | Mac host sources (built from `apple/project.yml`) | MIT |
 | [`host-pc/`](host-pc) | Linux and Windows host (Python, with a small C helper on Linux) | MIT |
 | [`android-tv/`](android-tv) | Android viewer for TVs, phones and tablets (Gradle, Java 17) | MIT |
+| [`viewer-desktop/`](viewer-desktop) | Desktop viewer for Windows, Linux and Mac (Python, PyAV, pygame-ce) | MIT |
 | [`mic-mac/`](mic-mac) | Optional macOS microphone driver, based on BlackHole | **GPL-3.0** |
 | [`docs/`](docs) | Install guides, building, protocol, troubleshooting | MIT |
 

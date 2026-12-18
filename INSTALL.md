@@ -12,6 +12,7 @@ Two ways, both by hand:
   | `Atalaya-Windows-<version>.zip` (Windows host, untested) | Unzip, double-click **Install Atalaya.cmd**, accept the administrator prompt. |
   | `Atalaya-Linux-<version>.tar.gz` (Linux host) | Extract it somewhere permanent (e.g. `~/atalaya-os`: the service runs from there) and run `./install.sh`. It checks your system first. |
   | `Atalaya-Android-<version>.apk` | Phones and tablets: open it on the device and allow the install. TVs: see [step 6](#6-viewer-on-android-tv--google-tv). |
+  | `Atalaya-Viewer-Windows-<version>.exe`, `-Linux-…tar.gz`, `-Mac-…zip` | Desktop viewer: see [viewer-desktop/README.md](viewer-desktop/README.md). |
   | iPhone, iPad | TestFlight public beta: https://testflight.apple.com/join/Z4QnVpJd (or build from source, step 4). Apple TV: build from source (step 5). |
 
 - **From source** (everything below): about 30–60 minutes the first time.

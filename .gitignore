@@ -43,3 +43,5 @@ pairing-code.txt
 identities/
 apple/Atalaya.xcodeproj/project.xcworkspace/
 apple/Atalaya.xcodeproj/xcuserdata/
+viewer-desktop/build/
+viewer-desktop/dist/

@@ -20,6 +20,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: make -C host-pc test
+      - name: Desktop viewer tests
+        run: |
+          python -m pip install -r viewer-desktop/requirements.txt pytest
+          SDL_VIDEODRIVER=dummy python -m pytest -q viewer-desktop/tests
 
   android-tv:
     runs-on: ubuntu-latest

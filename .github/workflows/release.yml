@@ -89,8 +89,40 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: pc, path: dist/* }
 
+  viewer:
+    # Desktop viewer (Windows, Linux, Mac): one Python app packaged with PyInstaller on each OS.
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-22.04, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run: { shell: bash }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Build
+        working-directory: viewer-desktop
+        run: |
+          python -m pip install -r requirements.txt pyinstaller pillow pytest
+          SDL_VIDEODRIVER=dummy python -m pytest -q tests
+          pyinstaller --noconfirm atalaya-viewer.spec
+      - name: Package
+        working-directory: viewer-desktop
+        run: |
+          v="${VERSION#v}"; mkdir -p ../dist
+          case "${{ runner.os }}" in
+            Windows) cp dist/Atalaya-Viewer.exe "../dist/Atalaya-Viewer-Windows-$v.exe" ;;
+            Linux)   mkdir -p "Atalaya-Viewer-Linux-$v" && cp dist/Atalaya-Viewer README.md "Atalaya-Viewer-Linux-$v/" \
+                       && tar czf "../dist/Atalaya-Viewer-Linux-$v.tar.gz" "Atalaya-Viewer-Linux-$v" ;;
+            macOS)   codesign --force --deep -s - "dist/Atalaya Viewer.app" \
+                       && ditto -c -k --keepParent "dist/Atalaya Viewer.app" "../dist/Atalaya-Viewer-Mac-$v.zip" ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        with: { name: "viewer-${{ matrix.os }}", path: dist/* }
+
   release:
-    needs: [android, mac, pc]
+    needs: [android, mac, pc, viewer]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
