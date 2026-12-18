@@ -22,7 +22,7 @@ a punta.
   pasa por un servidor, porque no hay.
 
 > **Beta (v0.1).** Todavía tiene detalles. Por favor [reporta lo que encuentres](CONTRIBUTING.md#reporting-bugs).
-> Problemas de seguridad: [SECURITY.md](SECURITY.md).
+> Problemas de seguridad: [SECURITY.md](SECURITY.md). Privacidad: [PRIVACY.md](PRIVACY.md) — Atalaya OS no recopila nada.
 
 *Atalaya*: torre de vigilancia.
 

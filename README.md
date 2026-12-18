@@ -19,7 +19,7 @@ iPad, Apple TV or Android TV, at home or away. Open source, no accounts, no serv
   because there isn't one.
 
 > **Beta (v0.1).** Expect rough edges. Please [report what you find](CONTRIBUTING.md#reporting-bugs).
-> Security issues: [SECURITY.md](SECURITY.md).
+> Security issues: [SECURITY.md](SECURITY.md). Privacy: [PRIVACY.md](PRIVACY.md) — Atalaya OS collects nothing.
 
 *Atalaya* is Spanish for a watchtower.
 
