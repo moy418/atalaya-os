@@ -2,6 +2,7 @@ package app.atalaya.tv.ui;
 
 import android.app.Activity;
 import android.os.Build;
+import android.content.Context;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -13,7 +14,11 @@ import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 import android.view.View;
 import android.view.WindowManager;
+import android.content.pm.PackageManager;
+import android.graphics.drawable.GradientDrawable;
+import android.util.TypedValue;
 import android.widget.FrameLayout;
+import android.widget.TextView;
 
 import java.util.List;
 
@@ -33,6 +38,10 @@ import app.atalaya.tv.video.VideoDecoder;
  */
 public final class SessionActivity extends Activity implements SurfaceHolder.Callback,
         VideoDecoder.Callback, Companion.Sink {
+    @Override protected void attachBaseContext(Context base) {
+        super.attachBaseContext(ScreenFit.wrap(base));
+    }
+
     public static final String EXTRA_HOST = "host";
     private static final String TAG = "AtalayaSession";
 
@@ -56,6 +65,9 @@ public final class SessionActivity extends Activity implements SurfaceHolder.Cal
     private SessionKeyboard keyboard;
     private PointerController pointer;
     private final AbsoluteMouseHandler mouse = new AbsoluteMouseHandler();
+    private TouchpadHandler touchpad;
+    private TextView menuButton;
+    private boolean touchDevice;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -64,6 +76,9 @@ public final class SessionActivity extends Activity implements SurfaceHolder.Cal
         HostStore.Host host = store.find(getIntent().getStringExtra(EXTRA_HOST));
         if (host == null) { finish(); return; }
 
+        PackageManager pm = getPackageManager();
+        touchDevice = pm.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN)
+                && !pm.hasSystemFeature(PackageManager.FEATURE_LEANBACK);
         audio = new SessionAudio();
         session = new SessionConnection(main, store, host, audio, connectionCallbacks);
         buildViews();
@@ -94,15 +109,17 @@ public final class SessionActivity extends Activity implements SurfaceHolder.Cal
             startCompanion();
             pointer.sendPointer();
             if (firstStream) {
-                statusView.showChip("Conectado a " + hostName
-                        + "\nMantén Atrás o pulsa Menú para ver opciones", 7000);
+                statusView.showChip("Conectado a " + hostName + (touchDevice
+                        ? "\nUn dedo mueve · toca para clic · dos dedos desplazan · mantén y mueve para arrastrar · ⋯ opciones"
+                        : "\nMantén Atrás o pulsa Menú para ver opciones"), touchDevice ? 9000 : 7000);
             }
         }
 
         @Override public void onTextFocus(boolean focused) {
             textFocused = focused;
             if (focused && !overlay.isVisible() && !keyboard.isVisible() && !appsPanel.isVisible()) {
-                statusView.showChip("Campo de texto: mantén Atrás y elige Teclado", 4000);
+                statusView.showChip(touchDevice ? "Campo de texto: toca ⋯ y elige Teclado"
+                        : "Campo de texto: mantén Atrás y elige Teclado", 4000);
             }
         }
 
@@ -146,6 +163,7 @@ public final class SessionActivity extends Activity implements SurfaceHolder.Cal
         session.setPhaseState(p);
         boolean streaming = p == SessionConnection.Phase.STREAMING;
         cursor.setVisibility(streaming ? View.VISIBLE : View.GONE);
+        if (menuButton != null) menuButton.setVisibility(streaming ? View.VISIBLE : View.GONE);
         if (!streaming) {
             statusView.setLocked(false);
             overlay.hide(false);
@@ -326,7 +344,49 @@ public final class SessionActivity extends Activity implements SurfaceHolder.Cal
 
     @Override public boolean dispatchTouchEvent(MotionEvent e) {
         if (mouse.handle(e, surface, pointerOverVideo(), pointer, cursor, session::sendInput)) return true;
+        if (touchpad != null && !hitsMenuButton(e) && touchpad.handle(e, root)) return true;
         return super.dispatchTouchEvent(e);
+    }
+
+    private boolean hitsMenuButton(MotionEvent e) {
+        if (menuButton == null || menuButton.getVisibility() != View.VISIBLE
+                || e.getActionMasked() != MotionEvent.ACTION_DOWN) return false;
+        int[] loc = new int[2];
+        menuButton.getLocationOnScreen(loc);
+        float x = e.getRawX(), y = e.getRawY();
+        return x >= loc[0] && x <= loc[0] + menuButton.getWidth() && y >= loc[1] && y <= loc[1] + menuButton.getHeight();
+    }
+
+    private float dp(float v) {
+        return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics());
+    }
+
+    /** Phones and tablets: a trackpad over the whole screen and a small options button. */
+    private void buildTouchControls() {
+        touchpad = new TouchpadHandler(main, getResources().getDisplayMetrics().density, new TouchpadHandler.Host() {
+            @Override public boolean active() { return pointerOverVideo(); }
+            @Override public PointerController pointer() { return pointer; }
+            @Override public void sendInput(String json) { session.sendInput(json); }
+            @Override public void showOptions() { showOverlay(); }
+        });
+        menuButton = new TextView(this);
+        menuButton.setText("⋯");
+        menuButton.setTextColor(0xFFFFFFFF);
+        menuButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+        menuButton.setGravity(Gravity.CENTER);
+        menuButton.setContentDescription("Opciones");
+        GradientDrawable bg = new GradientDrawable();
+        bg.setShape(GradientDrawable.OVAL);
+        bg.setColor(0x99101A33);
+        bg.setStroke(Math.round(dp(1)), 0x55FFFFFF);
+        menuButton.setBackground(bg);
+        menuButton.setOnClickListener(v -> showOverlay());
+        int size = Math.round(dp(46));
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(size, size, Gravity.TOP | Gravity.END);
+        lp.topMargin = Math.round(dp(14));
+        lp.rightMargin = Math.round(dp(18));
+        menuButton.setVisibility(View.GONE);
+        root.addView(menuButton, lp);
     }
 
     private void showOverlay() {
@@ -374,6 +434,7 @@ public final class SessionActivity extends Activity implements SurfaceHolder.Cal
 
         cursor = new CursorView(this);
         root.addView(cursor, new FrameLayout.LayoutParams(-1, -1));
+        if (touchDevice) buildTouchControls();
 
         statusView = new SessionStatusView(this, main, sky, new SessionStatusView.Callbacks() {
             @Override public void onRetry() { session.retry(); }

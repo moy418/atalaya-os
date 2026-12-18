@@ -1,13 +1,32 @@
-# Atalaya viewer for Android TV and Google TV
+# Atalaya viewer for Android (phones, tablets and TVs)
 
-**Requirements:** Android TV / Google TV with Android 6.0 or later (also runs on Fire TV).
+**Requirements:** Android 6.0 or later — a phone, a tablet, or an Android TV / Google TV (also runs on Fire TV).
 
-## Install the APK
+## On a phone or tablet
 
-1. Build the APK ([INSTALL.md](../INSTALL.md#6-viewer-on-android-tv--google-tv)); a signed APK on the Releases page is coming.
+1. On the phone, open the [Releases](https://github.com/moy418/atalaya-os/releases) page and download `Atalaya-Android-<version>.apk`.
+2. Open the downloaded file and allow your browser to install unknown apps when Android asks.
+3. Open **Atalaya**, pick your computer (same Wi-Fi) and type the 6-digit code it shows.
+
+The app runs in landscape. On a touchscreen the whole screen works like a laptop trackpad:
+
+| Gesture | What it does |
+|---|---|
+| Move one finger | Moves the pointer |
+| Tap | Click |
+| Two-finger tap | Right-click |
+| Move two fingers | Scroll |
+| Touch and hold, then move | Drag |
+| Three-finger tap, or the ⋯ button | Options (keyboard, apps, quality, leave) |
+
+Phone and tablet support is new in this beta: please [report](../CONTRIBUTING.md#reporting-bugs) anything odd, with your phone model.
+
+## On a TV
+
+1. Download `Atalaya-Android-<version>.apk` from the [Releases](https://github.com/moy418/atalaya-os/releases) page, or build it ([INSTALL.md](../INSTALL.md#6-viewer-on-android-tv--google-tv)).
 2. Install it with one of these:
    - **From a computer with adb:** turn on *Developer options → USB/Network debugging* on the TV, then
-     `adb connect <tv-ip>:5555` and `adb install -r atalaya-android-tv-<version>.apk`.
+     `adb connect <tv-ip>:5555` and `adb install -r Atalaya-Android-<version>.apk`.
    - **On the TV:** use a file manager or "Send files to TV", and allow installing unknown apps for it.
 
 ## Connect

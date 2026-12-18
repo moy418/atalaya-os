@@ -47,7 +47,7 @@ jobs:
           ATALAYA_SIGNING_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           ./gradlew --no-daemon :os:testDebugUnitTest :os:assembleRelease
-          mkdir -p ../dist && cp os/build/outputs/apk/release/os-release.apk "../dist/Atalaya-AndroidTV-${VERSION#v}.apk"
+          mkdir -p ../dist && cp os/build/outputs/apk/release/os-release.apk "../dist/Atalaya-Android-${VERSION#v}.apk"
       - uses: actions/upload-artifact@v4
         with: { name: android, path: dist/* }
 

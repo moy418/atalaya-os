@@ -3,6 +3,7 @@ package app.atalaya.tv.ui;
 import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Rect;
+import android.content.Context;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.text.format.DateFormat;
@@ -28,6 +29,10 @@ import app.atalaya.tv.net.HostStore;
  * and "Agregar por IP" entry point.
  */
 public final class HomeActivity extends Activity {
+    @Override protected void attachBaseContext(Context base) {
+        super.attachBaseContext(ScreenFit.wrap(base));
+    }
+
     private HostStore store;
     private HomeMonitor monitor;
     private ComputerCardView cardFactory;

@@ -24,7 +24,7 @@ The human-readable version of these steps is [INSTALL.md](INSTALL.md); use it as
 
 1. Which computers should be reachable? (Mac / Linux / Windows; on Linux, which compositor: Hyprland and Sway are
    supported directly; anything else needs adapting.)
-2. Which devices will they watch from? (iPhone, iPad, Apple TV, Android TV.)
+2. Which devices will they watch from? (iPhone, iPad, Apple TV, Android phone/tablet/TV.)
 3. Is there a Mac with Xcode? (Needed for every Apple viewer and for the Mac host.)
 4. Do they have an Apple ID / Apple Developer Team ID to sign with? (A free Apple ID works; apps then last 7 days.)
 
@@ -39,7 +39,7 @@ The human-readable version of these steps is [INSTALL.md](INSTALL.md); use it as
 ## Step 2b. Prefer the downloads when they fit
 
 If the person's setup is in the "Install directly" column and the [Releases](https://github.com/moy418/atalaya-os/releases)
-page has a file for it (Mac DMG, Windows zip, Linux tarball, Android TV APK), use that instead of building: it is
+page has a file for it (Mac DMG, Windows zip, Linux tarball, Android APK), use that instead of building: it is
 faster and needs fewer tools. Build from source for the Apple viewers (no download yet) and for anything you adapt.
 
 ## Step 3. Get the code

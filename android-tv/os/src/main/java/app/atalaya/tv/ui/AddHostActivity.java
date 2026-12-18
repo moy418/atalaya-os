@@ -3,6 +3,7 @@ package app.atalaya.tv.ui;
 import android.app.Activity;
 import android.content.Intent;
 import android.graphics.drawable.GradientDrawable;
+import android.content.Context;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -23,6 +24,10 @@ import app.atalaya.tv.proto.Proto;
 
 /** Manual address entry with a Atalaya D-pad number pad (supports optional :port and remote number keys). */
 public final class AddHostActivity extends Activity {
+    @Override protected void attachBaseContext(Context base) {
+        super.attachBaseContext(ScreenFit.wrap(base));
+    }
+
     private static final Pattern ADDR_RE = Pattern.compile("^(\\d{1,3}(?:\\.\\d{1,3}){3})(?::(\\d{1,5}))?$");
 
     private final StringBuilder address = new StringBuilder();

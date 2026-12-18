@@ -24,7 +24,7 @@ en su teléfono, tableta o tele. Es una beta. La versión para humanos de estos 
 
 1. ¿Qué computadoras quiere alcanzar? (Mac / Linux / Windows; en Linux, qué compositor usa: Hyprland y Sway se
    instalan directo; lo demás hay que adaptarlo.)
-2. ¿Desde qué aparatos las va a ver? (iPhone, iPad, Apple TV, Android TV.)
+2. ¿Desde qué aparatos las va a ver? (iPhone, iPad, Apple TV, teléfono/tablet/tele Android.)
 3. ¿Hay una Mac con Xcode? (Hace falta para todos los visores de Apple y para el host de Mac.)
 4. ¿Tiene un Apple ID o un Team ID de Apple Developer para firmar? (Sirve un Apple ID gratis; las apps duran 7 días.)
 
@@ -40,7 +40,7 @@ en su teléfono, tableta o tele. Es una beta. La versión para humanos de estos 
 
 Si el equipo de la persona está en la columna "Instalar directo" del README y en
 [Releases](https://github.com/moy418/atalaya-os/releases) hay archivo para él (DMG de Mac, zip de Windows, tarball de
-Linux, APK de Android TV), úsalo en lugar de compilar. Compila desde el código los visores de Apple (todavía sin
+Linux, APK de Android), úsalo en lugar de compilar. Compila desde el código los visores de Apple (todavía sin
 descarga) y todo lo que adaptes.
 
 ## Paso 3. Baja el código

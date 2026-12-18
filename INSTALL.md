@@ -11,7 +11,7 @@ Two ways, both by hand:
   | `Atalaya-Mac-<version>.dmg` (Mac host) | Open it, drag **Atalaya** to Applications, open it. If macOS says it can't check the app: System Settings → Privacy & Security → **Open Anyway**. Then allow Screen Recording and Accessibility (step 1.4 below). |
   | `Atalaya-Windows-<version>.zip` (Windows host, untested) | Unzip, double-click **Install Atalaya.cmd**, accept the administrator prompt. |
   | `Atalaya-Linux-<version>.tar.gz` (Linux host) | Extract and run `./install.sh`. It checks your system first. |
-  | `Atalaya-AndroidTV-<version>.apk` | See [step 6](#6-viewer-on-android-tv--google-tv), from `adb connect`. |
+  | `Atalaya-Android-<version>.apk` | Phones and tablets: open it on the device and allow the install. TVs: see [step 6](#6-viewer-on-android-tv--google-tv). |
   | iPhone, iPad | TestFlight public beta: https://testflight.apple.com/join/Z4QnVpJd (or build from source, step 4). Apple TV: build from source (step 5). |
 
 - **From source** (everything below): about 30–60 minutes the first time.
@@ -31,12 +31,12 @@ If something is in the **"Use an AI agent"** column, give [AGENT-INSTALL.md](AGE
 | Windows host | — (written but untested) | Windows 10/11 |
 | iPhone / iPad | iOS 17+, built from a Mac with Xcode | — |
 | Apple TV | tvOS 17+, built from a Mac with Xcode | — |
-| Android TV | Android 6+ TV, APK built with JDK 17+ and the Android SDK | other Android devices (phones, tablets, Fire TV) |
+| Android TV, phone, tablet | Android 6+, APK built with JDK 17+ and the Android SDK (phones/tablets: new touch controls) | Fire TV |
 
 You need two pieces:
 
 - a **host** on each computer you want to reach (Mac, Linux or Windows);
-- a **viewer** on each device you want to use (iPhone/iPad, Apple TV, Android TV).
+- a **viewer** on each device you want to use (iPhone/iPad, Apple TV, Android phone, tablet or TV).
 
 Start with one host and one viewer. The quickest first test is **Mac host + iPhone or iPad viewer**.
 

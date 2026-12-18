@@ -48,7 +48,8 @@ programación (Claude Code, Codex, Cursor…): revisa tu sistema y adapta lo que
 | Host de Windows | — (escrito, sin probar) | Windows 10/11 |
 | iPhone / iPad | iOS 17+: [TestFlight](https://testflight.apple.com/join/Z4QnVpJd), o compilado desde una Mac con Xcode | — |
 | Apple TV | tvOS 17+, compilado desde una Mac con Xcode | — |
-| Android TV | tele con Android 6+, APK compilado con JDK 17+ y el SDK de Android | otros Android (teléfonos, tabletas, Fire TV) |
+| Android TV | tele con Android 6+, APK compilado con JDK 17+ y el SDK de Android | Fire TV |
+| Teléfono / tablet Android | Android 6+, el mismo APK: el toque funciona como trackpad (nuevo, aún sin probar en muchos teléfonos) | — |
 
 ## Instalar
 
@@ -82,7 +83,7 @@ Cualquier visor funciona con cualquier host, en la combinación que sea. Todos h
 |---|---|
 | iPhone o iPad (iOS 17+) | el visor de Atalaya para iOS |
 | Apple TV (tvOS 17+) | el visor de Atalaya para tvOS |
-| Android TV / Google TV (Android 6+) | el APK del visor de Atalaya |
+| Teléfono, tablet o tele Android (Android 6+) | el APK del visor de Atalaya |
 
 **¿Fuera de casa?** Pon la computadora y el aparato en [Tailscale](docs/remote-access.es.md) (o cualquier VPN) y
 agrega la computadora por su dirección.
@@ -104,10 +105,10 @@ agrega la computadora por su dirección.
 | Host de Mac | compila y funciona; pantallas virtuales, audio, agentes MCP |
 | Visor de iPhone / iPad | compila; modo demo; pantallas casi todas en español por ahora |
 | Visor de Apple TV | básico (puntero, clic, teclado); solo compilado |
-| Visor de Android TV | compila y pasa sus pruebas; falta probarlo en más teles |
+| Visor de Android (tele, teléfono, tablet) | compila y pasa sus pruebas; los controles táctiles de teléfono y tablet son nuevos; falta probarlo en más aparatos |
 | Host de Linux | Hyprland (pantallas virtuales) o Sway (espejo); codificación por hardware o software. Emparejamiento y video probados de punta a punta en Ubuntu 24.04 + Sway |
 | Host de Windows | escrito, **sin probar** |
-| Descargas | DMG de Mac, zip de Windows, tarball de Linux y APK de Android TV en [Releases](../../releases). Mientras no se agreguen las llaves de firma, la app de Mac no está notarizada (macOS pide permitirla una vez) y el APK usa una llave de prueba |
+| Descargas | DMG de Mac, zip de Windows, tarball de Linux y APK de Android en [Releases](../../releases). Mientras no se agreguen las llaves de firma, la app de Mac no está notarizada (macOS pide permitirla una vez) y el APK usa una llave de prueba |
 | Descargas de iPhone / iPad | Beta pública en TestFlight: [https://testflight.apple.com/join/Z4QnVpJd](https://testflight.apple.com/join/Z4QnVpJd) (Apple TV: por ahora se compila) |
 
 Detalles técnicos y guías por plataforma (en inglés): [docs/](docs). Compilar todo: [docs/building.md](docs/building.md).

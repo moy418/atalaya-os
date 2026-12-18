@@ -45,7 +45,8 @@ If something is in the **"Use an AI agent"** column, give [AGENT-INSTALL.md](AGE
 | Windows host | — (written but untested) | Windows 10/11 |
 | iPhone / iPad | iOS 17+: [TestFlight](https://testflight.apple.com/join/Z4QnVpJd), or built from a Mac with Xcode | — |
 | Apple TV | tvOS 17+, built from a Mac with Xcode | — |
-| Android TV | Android 6+ TV, APK built with JDK 17+ and the Android SDK | other Android devices (phones, tablets, Fire TV) |
+| Android TV | Android 6+ TV, APK built with JDK 17+ and the Android SDK | Fire TV |
+| Android phone / tablet | Android 6+, same APK: touch works as a trackpad (new, not yet tried on many phones) | — |
 
 ## Install
 
@@ -78,7 +79,7 @@ You need one **host** on each computer you want to reach, and one **viewer** on 
 |---|---|---|
 | iPhone or iPad (iOS 17+) | Atalaya viewer for iOS | [docs/install-iphone-ipad.md](docs/install-iphone-ipad.md) |
 | Apple TV (tvOS 17+) | Atalaya viewer for tvOS | [docs/install-apple-tv.md](docs/install-apple-tv.md) |
-| Android TV / Google TV (Android 6+) | Atalaya viewer APK | [docs/install-android-tv.md](docs/install-android-tv.md) |
+| Android phone, tablet or TV (Android 6+) | Atalaya viewer APK | [docs/install-android-tv.md](docs/install-android-tv.md) |
 
 Any viewer works with any host, in any mix: one Mac and an iPad, or a Mac, a Linux PC and a Windows PC with an
 iPhone, an Apple TV and an Android TV. They all speak the same [protocol](docs/protocolo.md).
@@ -118,7 +119,7 @@ the agent takes control**, and you can pause it at any time by touching the scre
 | [`apple/`](apple) | Xcode project: Mac host, iPhone/iPad viewer, Apple TV viewer, shared `AtalayaKit` package | MIT |
 | [`host-mac/`](host-mac) | Mac host sources (built from `apple/project.yml`) | MIT |
 | [`host-pc/`](host-pc) | Linux and Windows host (Python, with a small C helper on Linux) | MIT |
-| [`android-tv/`](android-tv) | Android TV viewer (Gradle, Java 17) | MIT |
+| [`android-tv/`](android-tv) | Android viewer for TVs, phones and tablets (Gradle, Java 17) | MIT |
 | [`mic-mac/`](mic-mac) | Optional macOS microphone driver, based on BlackHole | **GPL-3.0** |
 | [`docs/`](docs) | Install guides, building, protocol, troubleshooting | MIT |
 
@@ -132,10 +133,10 @@ Building everything from source: [docs/building.md](docs/building.md). Regenerat
 | Mac host | builds and runs; virtual displays, audio, MCP agents |
 | iPhone / iPad viewer | builds; demo mode; UI mostly in Spanish for now |
 | Apple TV viewer | basic (pointer, click, keyboard); compile-tested |
-| Android TV viewer | builds and passes its tests; not yet tried on many TVs |
+| Android viewer (TV, phone, tablet) | builds and passes its tests; phone/tablet touch controls are new; not yet tried on many devices |
 | Linux host | Hyprland (virtual screens) or Sway (mirror); hardware or software encoding. Pairing and streaming tested end to end on Ubuntu 24.04 + Sway |
 | Windows host | written, **untested** |
-| Downloads | Mac DMG, Windows zip, Linux tarball and Android TV APK on [Releases](../../releases). Until the maintainer's signing keys are added, the Mac app isn't notarized (macOS asks you to allow it once) and the APK uses a test key |
+| Downloads | Mac DMG, Windows zip, Linux tarball and Android APK on [Releases](../../releases). Until the maintainer's signing keys are added, the Mac app isn't notarized (macOS asks you to allow it once) and the APK uses a test key |
 | iPhone / iPad downloads | TestFlight public beta: [https://testflight.apple.com/join/Z4QnVpJd](https://testflight.apple.com/join/Z4QnVpJd) (Apple TV: build from source for now) |
 
 ## License

@@ -11,7 +11,7 @@ Dos caminos, los dos a mano:
   | `Atalaya-Mac-<versión>.dmg` (host de Mac) | Ábrelo, arrastra **Atalaya** a Aplicaciones y ábrela. Si macOS dice que no puede verificarla: Ajustes del Sistema → Privacidad y seguridad → **Abrir de todos modos**. Luego permite Grabación de pantalla y Accesibilidad (paso 1.4). |
   | `Atalaya-Windows-<versión>.zip` (host de Windows, sin probar) | Descomprime, doble clic en **Install Atalaya.cmd** y acepta el permiso de administrador. |
   | `Atalaya-Linux-<versión>.tar.gz` (host de Linux) | Descomprime y corre `./install.sh`. Primero revisa tu sistema. |
-  | `Atalaya-AndroidTV-<versión>.apk` | Ver el [paso 6](#6-visor-en-android-tv--google-tv), desde `adb connect`. |
+  | `Atalaya-Android-<versión>.apk` | Teléfonos y tablets: ábrelo en el aparato y permite la instalación. Teles: ver el [paso 6](#6-visor-en-android-tv--google-tv). |
   | iPhone, iPad | Beta pública en TestFlight: https://testflight.apple.com/join/Z4QnVpJd (o compílalo, paso 4). Apple TV: compílalo (paso 5). |
 
 - **Desde el código** (todo lo de abajo): unos 30–60 minutos la primera vez.
@@ -31,12 +31,12 @@ Codex, Cursor…): revisa tu sistema y adapta lo necesario antes de instalar.
 | Host de Windows | — (escrito, sin probar) | Windows 10/11 |
 | iPhone / iPad | iOS 17+, compilado desde una Mac con Xcode | — |
 | Apple TV | tvOS 17+, compilado desde una Mac con Xcode | — |
-| Android TV | tele con Android 6+, APK compilado con JDK 17+ y el SDK de Android | otros Android (teléfonos, tabletas, Fire TV) |
+| Android TV, teléfono, tablet | Android 6+, APK compilado con JDK 17+ y el SDK de Android (teléfonos/tablets: controles táctiles nuevos) | Fire TV |
 
 Necesitas dos piezas:
 
 - un **host** en cada computadora que quieras ver (Mac, Linux o Windows);
-- un **visor** en cada aparato desde el que la quieras usar (iPhone/iPad, Apple TV, Android TV).
+- un **visor** en cada aparato desde el que la quieras usar (iPhone/iPad, Apple TV, teléfono, tablet o tele Android).
 
 Empieza con un host y un visor. La prueba más rápida es **host de Mac + visor de iPhone o iPad**.
 
