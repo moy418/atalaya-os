@@ -1,6 +1,15 @@
-<p align="center"><img src="docs/assets/logo.svg" width="112" alt="Atalaya logo"></p>
+<p align="center"><img src="docs/assets/banner.png" alt="Atalaya OS: a watchtower whose light reaches phones, tablets, TVs and computers" width="100%"></p>
+
+<p align="center">
+  <a href="https://atalaya.houseofmoy.us"><img alt="Website" src="https://img.shields.io/badge/website-atalaya.houseofmoy.us-FFB547?style=flat-square&labelColor=2A3B6E"></a>
+  <a href="https://github.com/moy418/atalaya-os/releases"><img alt="Release" src="https://img.shields.io/github/v/release/moy418/atalaya-os?include_prereleases&style=flat-square&labelColor=2A3B6E&color=EDF0F6&label=release"></a>
+  <a href="https://testflight.apple.com/join/Z4QnVpJd"><img alt="TestFlight" src="https://img.shields.io/badge/iPhone%20%26%20iPad-TestFlight-EDF0F6?style=flat-square&labelColor=2A3B6E"></a>
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-EDF0F6?style=flat-square&labelColor=2A3B6E"></a>
+</p>
 
 <p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
+
+<p align="center"><b><a href="https://atalaya.houseofmoy.us">Website</a></b> · <a href="https://github.com/moy418/atalaya-os/releases">Downloads</a> · <a href="INSTALL.md">Install by hand</a> · <a href="AGENT-INSTALL.md">Install with your AI agent</a></p>
 
 # Atalaya OS
 
@@ -34,7 +43,7 @@ If something is in the **"Use an AI agent"** column, give [AGENT-INSTALL.md](AGE
 | Mac host | macOS 14+ with the current Xcode (tested with 27.3) | older Xcode versions |
 | Linux host | Hyprland (full: virtual screens) or Sway (mirror), any GPU: NVENC on NVIDIA, otherwise software x264. Tested on Omarchy/Arch and Ubuntu 24.04 | GNOME, KDE, X11, other compositors |
 | Windows host | — (written but untested) | Windows 10/11 |
-| iPhone / iPad | iOS 17+, built from a Mac with Xcode | — |
+| iPhone / iPad | iOS 17+: [TestFlight](https://testflight.apple.com/join/Z4QnVpJd), or built from a Mac with Xcode | — |
 | Apple TV | tvOS 17+, built from a Mac with Xcode | — |
 | Android TV | Android 6+ TV, APK built with JDK 17+ and the Android SDK | other Android devices (phones, tablets, Fire TV) |
 

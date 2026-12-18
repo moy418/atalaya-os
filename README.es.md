@@ -1,6 +1,15 @@
-<p align="center"><img src="docs/assets/logo.svg" width="112" alt="Logo de Atalaya"></p>
+<p align="center"><img src="docs/assets/banner.png" alt="Atalaya OS: una atalaya cuya luz alcanza teléfonos, tablets, teles y computadoras" width="100%"></p>
+
+<p align="center">
+  <a href="https://atalaya.houseofmoy.us"><img alt="Sitio web" src="https://img.shields.io/badge/sitio%20web-atalaya.houseofmoy.us-FFB547?style=flat-square&labelColor=2A3B6E"></a>
+  <a href="https://github.com/moy418/atalaya-os/releases"><img alt="Release" src="https://img.shields.io/github/v/release/moy418/atalaya-os?include_prereleases&style=flat-square&labelColor=2A3B6E&color=EDF0F6&label=versi%C3%B3n"></a>
+  <a href="https://testflight.apple.com/join/Z4QnVpJd"><img alt="TestFlight" src="https://img.shields.io/badge/iPhone%20%26%20iPad-TestFlight-EDF0F6?style=flat-square&labelColor=2A3B6E"></a>
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/licencia-MIT-EDF0F6?style=flat-square&labelColor=2A3B6E"></a>
+</p>
 
 <p align="center"><a href="README.md">English</a> · <b>Español</b></p>
+
+<p align="center"><b><a href="https://atalaya.houseofmoy.us/?lang=es">Sitio web</a></b> · <a href="https://github.com/moy418/atalaya-os/releases">Descargas</a> · <a href="INSTALL.es.md">Instalar a mano</a> · <a href="AGENT-INSTALL.es.md">Instalar con tu agente de IA</a></p>
 
 # Atalaya OS
 
@@ -37,7 +46,7 @@ programación (Claude Code, Codex, Cursor…): revisa tu sistema y adapta lo que
 | Host de Mac | macOS 14+ con el Xcode actual (probado con 27.3) | versiones de Xcode más viejas |
 | Host de Linux | Hyprland (completo: pantallas virtuales) o Sway (espejo), cualquier tarjeta: NVENC en NVIDIA, si no x264 por software. Probado en Omarchy/Arch y Ubuntu 24.04 | GNOME, KDE, X11, otros compositores |
 | Host de Windows | — (escrito, sin probar) | Windows 10/11 |
-| iPhone / iPad | iOS 17+, compilado desde una Mac con Xcode | — |
+| iPhone / iPad | iOS 17+: [TestFlight](https://testflight.apple.com/join/Z4QnVpJd), o compilado desde una Mac con Xcode | — |
 | Apple TV | tvOS 17+, compilado desde una Mac con Xcode | — |
 | Android TV | tele con Android 6+, APK compilado con JDK 17+ y el SDK de Android | otros Android (teléfonos, tabletas, Fire TV) |
 
