@@ -5,7 +5,7 @@
 ## Install
 
 - **From source (this beta):** [INSTALL.md](../INSTALL.md#4-viewer-on-iphone-or-ipad-ios-17).
-- **TestFlight (coming):** a public TestFlight link will be posted in the README.
+- **TestFlight (easiest):** open [https://testflight.apple.com/join/Z4QnVpJd](https://testflight.apple.com/join/Z4QnVpJd) on your iPhone or iPad and install with the TestFlight app. If it says the beta isn't available yet, Apple is still reviewing it; try again later or build from source below.
 
 ## Connect
 

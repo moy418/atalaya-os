@@ -99,7 +99,7 @@ agrega la computadora por su dirección.
 | Host de Linux | Hyprland (pantallas virtuales) o Sway (espejo); codificación por hardware o software. Emparejamiento y video probados de punta a punta en Ubuntu 24.04 + Sway |
 | Host de Windows | escrito, **sin probar** |
 | Descargas | DMG de Mac, zip de Windows, tarball de Linux y APK de Android TV en [Releases](../../releases). Mientras no se agreguen las llaves de firma, la app de Mac no está notarizada (macOS pide permitirla una vez) y el APK usa una llave de prueba |
-| Descargas de iPhone / iPad / Apple TV | TestFlight viene pronto; por ahora se compilan |
+| Descargas de iPhone / iPad | Beta pública en TestFlight: [https://testflight.apple.com/join/Z4QnVpJd](https://testflight.apple.com/join/Z4QnVpJd) (Apple TV: por ahora se compila) |
 
 Detalles técnicos y guías por plataforma (en inglés): [docs/](docs). Compilar todo: [docs/building.md](docs/building.md).
 

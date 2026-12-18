@@ -12,7 +12,7 @@ Two ways, both by hand:
   | `Atalaya-Windows-<version>.zip` (Windows host, untested) | Unzip, double-click **Install Atalaya.cmd**, accept the administrator prompt. |
   | `Atalaya-Linux-<version>.tar.gz` (Linux host) | Extract and run `./install.sh`. It checks your system first. |
   | `Atalaya-AndroidTV-<version>.apk` | See [step 6](#6-viewer-on-android-tv--google-tv), from `adb connect`. |
-  | iPhone, iPad, Apple TV | Not downloadable yet: TestFlight is coming. Build them from source (steps 4 and 5). |
+  | iPhone, iPad | TestFlight public beta: https://testflight.apple.com/join/Z4QnVpJd (or build from source, step 4). Apple TV: build from source (step 5). |
 
 - **From source** (everything below): about 30–60 minutes the first time.
 

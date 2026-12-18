@@ -127,7 +127,7 @@ Building everything from source: [docs/building.md](docs/building.md). Regenerat
 | Linux host | Hyprland (virtual screens) or Sway (mirror); hardware or software encoding. Pairing and streaming tested end to end on Ubuntu 24.04 + Sway |
 | Windows host | written, **untested** |
 | Downloads | Mac DMG, Windows zip, Linux tarball and Android TV APK on [Releases](../../releases). Until the maintainer's signing keys are added, the Mac app isn't notarized (macOS asks you to allow it once) and the APK uses a test key |
-| iPhone / iPad / Apple TV downloads | TestFlight coming; build from source for now |
+| iPhone / iPad downloads | TestFlight public beta: [https://testflight.apple.com/join/Z4QnVpJd](https://testflight.apple.com/join/Z4QnVpJd) (Apple TV: build from source for now) |
 
 ## License
 

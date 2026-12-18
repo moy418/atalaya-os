@@ -12,7 +12,7 @@ Dos caminos, los dos a mano:
   | `Atalaya-Windows-<versión>.zip` (host de Windows, sin probar) | Descomprime, doble clic en **Install Atalaya.cmd** y acepta el permiso de administrador. |
   | `Atalaya-Linux-<versión>.tar.gz` (host de Linux) | Descomprime y corre `./install.sh`. Primero revisa tu sistema. |
   | `Atalaya-AndroidTV-<versión>.apk` | Ver el [paso 6](#6-visor-en-android-tv--google-tv), desde `adb connect`. |
-  | iPhone, iPad, Apple TV | Todavía no hay descarga: TestFlight viene pronto. Compílalos (pasos 4 y 5). |
+  | iPhone, iPad | Beta pública en TestFlight: https://testflight.apple.com/join/Z4QnVpJd (o compílalo, paso 4). Apple TV: compílalo (paso 5). |
 
 - **Desde el código** (todo lo de abajo): unos 30–60 minutos la primera vez.
 
