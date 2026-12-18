@@ -20,6 +20,8 @@ La app funciona en horizontal. En pantalla táctil, toda la pantalla funciona co
 | Mantener y mover | Arrastrar |
 | Tocar con tres dedos, o el botón ⋯ | Opciones (teclado, apps, calidad, salir) |
 
+**Consejo:** con un teclado y un mouse Bluetooth o de cable se siente como estar en la computadora, igual en teléfono, tablet o tele.
+
 **Para actualizar:** las betas todavía no se firman con una llave permanente, así que para instalar un APK más nuevo
 primero desinstala el anterior (vas a emparejar otra vez con el código de 6 dígitos).
 

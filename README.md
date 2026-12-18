@@ -84,6 +84,16 @@ You need one **host** on each computer you want to reach, and one **viewer** on 
 Any viewer works with any host, in any mix: one Mac and an iPad, or a Mac, a Linux PC and a Windows PC with an
 iPhone, an Apple TV and an Android TV. They all speak the same [protocol](docs/protocolo.md).
 
+**Recommended: a keyboard and a mouse.** Touch works, but for real work connect a Bluetooth or USB keyboard and
+mouse to the device you watch from:
+
+| Viewer | Keyboard | Mouse / trackpad |
+|---|---|---|
+| iPad | ✅ | ✅ |
+| iPhone | ✅ | — (use touch) |
+| Android phone, tablet or TV | ✅ | ✅ |
+| Apple TV | — (use the remote) | — |
+
 **Away from home?** Put the computer and the device on [Tailscale](docs/remote-access.md) (or any VPN) and add
 the computer by its address.
 

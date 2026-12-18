@@ -85,6 +85,16 @@ Cualquier visor funciona con cualquier host, en la combinación que sea. Todos h
 | Apple TV (tvOS 17+) | el visor de Atalaya para tvOS |
 | Teléfono, tablet o tele Android (Android 6+) | el APK del visor de Atalaya |
 
+**Recomendado: teclado y mouse.** El toque funciona, pero para trabajar en serio conecta un teclado y un mouse,
+Bluetooth o de cable, al aparato desde el que ves:
+
+| Visor | Teclado | Mouse / trackpad |
+|---|---|---|
+| iPad | ✅ | ✅ |
+| iPhone | ✅ | — (usa el toque) |
+| Teléfono, tablet o tele Android | ✅ | ✅ |
+| Apple TV | — (usa el control) | — |
+
 **¿Fuera de casa?** Pon la computadora y el aparato en [Tailscale](docs/remote-access.es.md) (o cualquier VPN) y
 agrega la computadora por su dirección.
 

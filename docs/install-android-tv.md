@@ -20,6 +20,8 @@ The app runs in landscape. On a touchscreen the whole screen works like a laptop
 | Touch and hold, then move | Drag |
 | Three-finger tap, or the ⋯ button | Options (keyboard, apps, quality, leave) |
 
+**Tip:** a Bluetooth or USB keyboard and mouse make it feel like sitting at the computer, on phones, tablets and TVs alike.
+
 **Updating:** beta builds aren't signed with a permanent key yet, so to install a newer APK, uninstall the old one first
 (you'll pair again with the 6-digit code).
 
