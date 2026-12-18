@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.1.0-beta (unreleased)
+## v0.1.0-beta (2026-12-17)
 
 First public beta of Atalaya OS.
 
@@ -10,5 +10,5 @@ First public beta of Atalaya OS.
 - Viewers: iPhone/iPad, Apple TV, Android TV, and Android phones and tablets (touch works as a trackpad).
 - Discovery with Bonjour, manual address for Tailscale/VPN, pairing with a 6-digit code.
 - Protocol v1 with shared test vectors in Python, Java and Swift.
-- Demo screen in every viewer.
+- Demo screen in the iPhone, iPad and Apple TV viewers.
 - Optional microphone driver for the Mac (GPL-3.0, based on BlackHole).

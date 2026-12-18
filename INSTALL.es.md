@@ -10,7 +10,7 @@ Dos caminos, los dos a mano:
   |---|---|
   | `Atalaya-Mac-<versión>.dmg` (host de Mac) | Ábrelo, arrastra **Atalaya** a Aplicaciones y ábrela. Si macOS dice que no puede verificarla: Ajustes del Sistema → Privacidad y seguridad → **Abrir de todos modos**. Luego permite Grabación de pantalla y Accesibilidad (paso 1.4). |
   | `Atalaya-Windows-<versión>.zip` (host de Windows, sin probar) | Descomprime, doble clic en **Install Atalaya.cmd** y acepta el permiso de administrador. |
-  | `Atalaya-Linux-<versión>.tar.gz` (host de Linux) | Descomprime y corre `./install.sh`. Primero revisa tu sistema. |
+  | `Atalaya-Linux-<versión>.tar.gz` (host de Linux) | Descomprímelo en un lugar fijo (por ejemplo `~/atalaya-os`: el servicio corre desde ahí) y corre `./install.sh`. Primero revisa tu sistema. |
   | `Atalaya-Android-<versión>.apk` | Teléfonos y tablets: ábrelo en el aparato y permite la instalación. Teles: ver el [paso 6](#6-visor-en-android-tv--google-tv). |
   | iPhone, iPad | Beta pública en TestFlight: https://testflight.apple.com/join/Z4QnVpJd (o compílalo, paso 4). Apple TV: compílalo (paso 5). |
 
@@ -27,11 +27,11 @@ Codex, Cursor…): revisa tu sistema y adapta lo necesario antes de instalar.
 | | Instalar directo (probado) | Con un agente de IA que lo adapte |
 |---|---|---|
 | Host de Mac | macOS 14+ con el Xcode actual (probado con 27.3) | versiones de Xcode más viejas |
-| Host de Linux | Hyprland (completo: pantallas virtuales) o Sway (espejo), cualquier tarjeta: NVENC en NVIDIA, si no x264 por software. Probado en Omarchy/Arch y Ubuntu 24.04 | GNOME, KDE, X11, otros compositores |
+| Host de Linux | Hyprland (completo: pantallas virtuales) o Sway (espejo), cualquier tarjeta: NVENC en NVIDIA, si no x264 por software. Probado en Omarchy/Arch (Hyprland) y en una máquina virtual con Ubuntu 24.04 (Sway) | GNOME, KDE, X11, otros compositores |
 | Host de Windows | — (escrito, sin probar) | Windows 10/11 |
-| iPhone / iPad | iOS 17+, compilado desde una Mac con Xcode | — |
+| iPhone / iPad | iOS 17+: [TestFlight](https://testflight.apple.com/join/Z4QnVpJd), o compilado desde una Mac con Xcode | — |
 | Apple TV | tvOS 17+, compilado desde una Mac con Xcode | — |
-| Android TV, teléfono, tablet | Android 6+, APK compilado con JDK 17+ y el SDK de Android (teléfonos/tablets: controles táctiles nuevos) | Fire TV |
+| Android TV, teléfono, tablet | Android 6+: el APK de Releases (teléfonos/tablets: controles táctiles nuevos) | Fire TV |
 
 Necesitas dos piezas:
 
@@ -84,7 +84,7 @@ Tu usuario necesita permiso de escritura en `/dev/uinput` (por ejemplo, el grupo
 
 Doble clic en `host-pc\windows\Install Atalaya.cmd` y acepta el permiso de administrador. Instala Python y FFmpeg con
 winget si faltan, deja el host arrancando al iniciar sesión y abre el firewall solo para tu red local y Tailscale.
-Detalles: [docs/install-windows.md](docs/install-windows.md).
+Detalles: [docs/install-windows.es.md](docs/install-windows.es.md).
 
 ## 4. Visor en iPhone o iPad (iOS 17+)
 

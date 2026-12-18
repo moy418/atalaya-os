@@ -14,7 +14,7 @@
 # Atalaya OS
 
 **Tus computadoras, en todas tus pantallas.** Ve y controla una Mac, una PC con Linux o con Windows desde un
-iPhone, iPad, Apple TV o Android TV, en casa o fuera. Código abierto, sin cuentas, sin servidores y cifrado de punta
+iPhone, iPad, teléfono o tablet Android, Apple TV o Android TV, en casa o fuera. Código abierto, sin cuentas, sin servidores y cifrado de punta
 a punta.
 
 <p align="center"><img src="docs/assets/overview.svg" width="760" alt="Los visores en iPhone, iPad, Apple TV y Android TV se conectan directo a los hosts en Mac, Linux y Windows"></p>
@@ -44,11 +44,11 @@ programación (Claude Code, Codex, Cursor…): revisa tu sistema y adapta lo que
 | | Instalar directo (probado) | Con un agente de IA que lo adapte |
 |---|---|---|
 | Host de Mac | macOS 14+ con el Xcode actual (probado con 27.3) | versiones de Xcode más viejas |
-| Host de Linux | Hyprland (completo: pantallas virtuales) o Sway (espejo), cualquier tarjeta: NVENC en NVIDIA, si no x264 por software. Probado en Omarchy/Arch y Ubuntu 24.04 | GNOME, KDE, X11, otros compositores |
+| Host de Linux | Hyprland (completo: pantallas virtuales) o Sway (espejo), cualquier tarjeta: NVENC en NVIDIA, si no x264 por software. Probado en Omarchy/Arch (Hyprland) y en una máquina virtual con Ubuntu 24.04 (Sway) | GNOME, KDE, X11, otros compositores |
 | Host de Windows | — (escrito, sin probar) | Windows 10/11 |
 | iPhone / iPad | iOS 17+: [TestFlight](https://testflight.apple.com/join/Z4QnVpJd), o compilado desde una Mac con Xcode | — |
 | Apple TV | tvOS 17+, compilado desde una Mac con Xcode | — |
-| Android TV | tele con Android 6+, APK compilado con JDK 17+ y el SDK de Android | Fire TV |
+| Android TV | tele con Android 6+: el APK de Releases | Fire TV |
 | Teléfono / tablet Android | Android 6+, el mismo APK: el toque funciona como trackpad (nuevo, aún sin probar en muchos teléfonos) | — |
 
 ## Instalar
@@ -106,7 +106,7 @@ agrega la computadora por su dirección.
 | Visor de iPhone / iPad | compila; modo demo; pantallas casi todas en español por ahora |
 | Visor de Apple TV | básico (puntero, clic, teclado); solo compilado |
 | Visor de Android (tele, teléfono, tablet) | compila y pasa sus pruebas; los controles táctiles de teléfono y tablet son nuevos; falta probarlo en más aparatos |
-| Host de Linux | Hyprland (pantallas virtuales) o Sway (espejo); codificación por hardware o software. Emparejamiento y video probados de punta a punta en Ubuntu 24.04 + Sway |
+| Host de Linux | Hyprland (pantallas virtuales) o Sway (espejo); codificación por hardware o software. Emparejamiento y video probados de punta a punta con el visor de prueba en Ubuntu 24.04 + Sway en una máquina virtual; uso diario en Omarchy (Hyprland) |
 | Host de Windows | escrito, **sin probar** |
 | Descargas | DMG de Mac, zip de Windows, tarball de Linux y APK de Android en [Releases](../../releases). Mientras no se agreguen las llaves de firma, la app de Mac no está notarizada (macOS pide permitirla una vez) y el APK usa una llave de prueba |
 | Descargas de iPhone / iPad | Beta pública en TestFlight: [https://testflight.apple.com/join/Z4QnVpJd](https://testflight.apple.com/join/Z4QnVpJd) (Apple TV: por ahora se compila) |

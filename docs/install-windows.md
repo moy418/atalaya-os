@@ -8,6 +8,11 @@ gets Python 3.12 and FFmpeg with `winget`).
 
 ## Install
 
+**Easiest:** download `Atalaya-Windows-<version>.zip` from [Releases](https://github.com/moy418/atalaya-os/releases),
+unzip it, double-click **Install Atalaya.cmd** and accept the administrator prompt. It runs the same installer as below.
+
+**From source or by hand:**
+
 1. Download or clone this repository.
 2. Open **PowerShell as administrator** in the `host-pc` folder and run:
 

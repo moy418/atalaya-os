@@ -25,13 +25,13 @@ en su teléfono, tableta o tele. Es una beta. La versión para humanos de estos 
 1. ¿Qué computadoras quiere alcanzar? (Mac / Linux / Windows; en Linux, qué compositor usa: Hyprland y Sway se
    instalan directo; lo demás hay que adaptarlo.)
 2. ¿Desde qué aparatos las va a ver? (iPhone, iPad, Apple TV, teléfono/tablet/tele Android.)
-3. ¿Hay una Mac con Xcode? (Hace falta para todos los visores de Apple y para el host de Mac.)
+3. iPhone/iPad: usa el link de TestFlight del README. ¿Hay una Mac con Xcode? (Solo hace falta para compilar el visor de Apple TV o compilar desde el código.)
 4. ¿Tiene un Apple ID o un Team ID de Apple Developer para firmar? (Sirve un Apple ID gratis; las apps duran 7 días.)
 
 ## Paso 2. Revisa los requisitos (solo leer)
 
 - macOS: `sw_vers -productVersion` (14+), `xcodebuild -version` (probado con 27.3; uno más viejo puede fallar).
-- Linux: `echo $XDG_SESSION_TYPE` (wayland), `echo $HYPRLAND_INSTANCE_SIGNATURE` (no vacío), `nvidia-smi`,
+- Linux: `echo $XDG_SESSION_TYPE` (wayland), `echo $HYPRLAND_INSTANCE_SIGNATURE $SWAYSOCK` (alguno no vacío), `nvidia-smi` (opcional: sin NVIDIA, video por software),
   `python3 --version` (3.10+), `pkg-config --exists libavcodec && echo ok`.
 - Android: `java -version` (17+), la ruta de un SDK de Android, `adb version`.
 - Dile a la persona qué falta y pide permiso antes de instalarlo.
@@ -40,8 +40,8 @@ en su teléfono, tableta o tele. Es una beta. La versión para humanos de estos 
 
 Si el equipo de la persona está en la columna "Instalar directo" del README y en
 [Releases](https://github.com/moy418/atalaya-os/releases) hay archivo para él (DMG de Mac, zip de Windows, tarball de
-Linux, APK de Android), úsalo en lugar de compilar. Compila desde el código los visores de Apple (todavía sin
-descarga) y todo lo que adaptes.
+Linux, APK de Android), úsalo en lugar de compilar. iPhone y iPad: TestFlight (link en el README). Compila desde el código el de
+Apple TV y todo lo que adaptes.
 
 ## Paso 3. Baja el código
 

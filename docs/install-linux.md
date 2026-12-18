@@ -27,11 +27,20 @@ sudo pacman -S --needed base-devel python wayland ffmpeg wl-clipboard wtype libn
 
 ## 2. Install
 
+**Easiest:** download `Atalaya-Linux-<version>.tar.gz` from [Releases](https://github.com/moy418/atalaya-os/releases),
+extract it somewhere it can stay (for example `~/atalaya-os`, not a folder you'll clean up: the service runs from there),
+and run `./install.sh` inside it.
+
+**From source:**
+
 ```bash
-git clone https://github.com/<owner>/atalaya.git
-cd atalaya/host-pc
+git clone https://github.com/moy418/atalaya-os.git ~/atalaya-os
+cd ~/atalaya-os/host-pc
 ./install.sh     # checks the system, builds the helper and venv (PyPI: cryptography, zeroconf), installs the service
 ```
+
+The host types with a **US keyboard layout**. If your keyboard is Spanish or Latin American, accents and ñ still
+arrive (they're typed as text), but some symbols may land on different keys.
 
 Check it: `systemctl --user status atalaya-os-host` · logs: `journalctl --user -u atalaya-os-host -f`.
 

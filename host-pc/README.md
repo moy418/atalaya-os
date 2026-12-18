@@ -1,11 +1,11 @@
 # Atalaya OS host for Linux and Windows
 
-Shares this computer's screen with the Atalaya viewers (iPhone, iPad, Apple TV, Android TV) and lets them
-control it: H.264 video (NVENC on Linux), Opus audio, keyboard, mouse, gestures, clipboard and apps. It speaks the
+Shares this computer's screen with the Atalaya viewers (iPhone, iPad, Apple TV, Android phone, tablet or TV) and lets them
+control it: H.264 video (NVENC, or software x264 without NVIDIA), Opus audio, keyboard, mouse, gestures, clipboard and apps. It speaks the
 same [protocol](../docs/protocolo.md) as the Mac host.
 
-- **Linux:** Hyprland (Wayland) with an NVIDIA GPU. Install: [docs/install-linux.md](../docs/install-linux.md).
-- **Windows:** written but **untested**. Install: [docs/install-windows.md](../docs/install-windows.md).
+- **Linux:** Hyprland (virtual screens) or Sway (mirror) on Wayland, any GPU. Downloaded the tarball? Keep this folder where it is and run `./install.sh`. Guide: https://github.com/moy418/atalaya-os/blob/main/docs/install-linux.md
+- **Windows:** written but **untested**. Downloaded the zip? Double-click **Install Atalaya.cmd**. Guide: https://github.com/moy418/atalaya-os/blob/main/docs/install-windows.md
 
 ```bash
 make test        # tests only

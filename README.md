@@ -14,7 +14,7 @@
 # Atalaya OS
 
 **Your computers, on every screen you own.** See and control a Mac, Linux or Windows computer from an iPhone,
-iPad, Apple TV or Android TV, at home or away. Open source, no accounts, no servers, end-to-end encrypted.
+iPad, Android phone or tablet, Apple TV or Android TV, at home or away. Open source, no accounts, no servers, end-to-end encrypted.
 
 <p align="center"><img src="docs/assets/overview.svg" width="760" alt="Viewers on iPhone, iPad, Apple TV and Android TV connect directly to hosts on Mac, Linux and Windows"></p>
 
@@ -41,11 +41,11 @@ If something is in the **"Use an AI agent"** column, give [AGENT-INSTALL.md](AGE
 | | Install directly (tested) | Use an AI agent to adapt |
 |---|---|---|
 | Mac host | macOS 14+ with the current Xcode (tested with 27.3) | older Xcode versions |
-| Linux host | Hyprland (full: virtual screens) or Sway (mirror), any GPU: NVENC on NVIDIA, otherwise software x264. Tested on Omarchy/Arch and Ubuntu 24.04 | GNOME, KDE, X11, other compositors |
+| Linux host | Hyprland (full: virtual screens) or Sway (mirror), any GPU: NVENC on NVIDIA, otherwise software x264. Tested on Omarchy/Arch (Hyprland) and in an Ubuntu 24.04 VM (Sway) | GNOME, KDE, X11, other compositors |
 | Windows host | — (written but untested) | Windows 10/11 |
 | iPhone / iPad | iOS 17+: [TestFlight](https://testflight.apple.com/join/Z4QnVpJd), or built from a Mac with Xcode | — |
 | Apple TV | tvOS 17+, built from a Mac with Xcode | — |
-| Android TV | Android 6+ TV, APK built with JDK 17+ and the Android SDK | Fire TV |
+| Android TV | Android 6+ TV: the APK from Releases | Fire TV |
 | Android phone / tablet | Android 6+, same APK: touch works as a trackpad (new, not yet tried on many phones) | — |
 
 ## Install
@@ -109,7 +109,7 @@ the computer by its address.
 
 The Mac host includes an MCP server for agents such as Claude Code. It only listens on the Mac itself
 (`127.0.0.1:47701`), needs a token created on first launch, **asks for your permission on the viewer before
-the agent takes control**, and you can pause it at any time by touching the screen. Details in
+the agent takes control** (approve from an iPhone or iPad viewer; the Android and Apple TV viewers can't answer that prompt yet, so don't keep only those connected while an agent asks), and you can pause it at any time by touching the screen. Details in
 [docs/install-mac.md](docs/install-mac.md#ai-agents-mcp).
 
 ## Repository layout
@@ -134,7 +134,7 @@ Building everything from source: [docs/building.md](docs/building.md). Regenerat
 | iPhone / iPad viewer | builds; demo mode; UI mostly in Spanish for now |
 | Apple TV viewer | basic (pointer, click, keyboard); compile-tested |
 | Android viewer (TV, phone, tablet) | builds and passes its tests; phone/tablet touch controls are new; not yet tried on many devices |
-| Linux host | Hyprland (virtual screens) or Sway (mirror); hardware or software encoding. Pairing and streaming tested end to end on Ubuntu 24.04 + Sway |
+| Linux host | Hyprland (virtual screens) or Sway (mirror); hardware or software encoding. Pairing and streaming tested end to end with the command-line test viewer on Ubuntu 24.04 + Sway in a VM; daily use on Omarchy (Hyprland) |
 | Windows host | written, **untested** |
 | Downloads | Mac DMG, Windows zip, Linux tarball and Android APK on [Releases](../../releases). Until the maintainer's signing keys are added, the Mac app isn't notarized (macOS asks you to allow it once) and the APK uses a test key |
 | iPhone / iPad downloads | TestFlight public beta: [https://testflight.apple.com/join/Z4QnVpJd](https://testflight.apple.com/join/Z4QnVpJd) (Apple TV: build from source for now) |

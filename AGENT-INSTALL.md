@@ -4,7 +4,7 @@
 
 You are an AI coding agent (Claude Code, Codex, Cursor, Gemini CLI or similar) helping a person install
 **Atalaya OS**, an open-source remote desktop: a **host** runs on each computer, a **viewer** runs on their
-phone, tablet or TV. This is a beta with no prebuilt downloads: everything is built from source.
+phone, tablet or TV. This is a beta: use the downloads on the Releases page when the setup qualifies, and build from source otherwise.
 The human-readable version of these steps is [INSTALL.md](INSTALL.md); use it as the reference for commands.
 
 ## Rules (read first)
@@ -25,13 +25,13 @@ The human-readable version of these steps is [INSTALL.md](INSTALL.md); use it as
 1. Which computers should be reachable? (Mac / Linux / Windows; on Linux, which compositor: Hyprland and Sway are
    supported directly; anything else needs adapting.)
 2. Which devices will they watch from? (iPhone, iPad, Apple TV, Android phone/tablet/TV.)
-3. Is there a Mac with Xcode? (Needed for every Apple viewer and for the Mac host.)
+3. iPhone/iPad: use the TestFlight link in the README. Is there a Mac with Xcode? (Needed only to build the Apple TV viewer or to build from source.)
 4. Do they have an Apple ID / Apple Developer Team ID to sign with? (A free Apple ID works; apps then last 7 days.)
 
 ## Step 2. Check prerequisites (read-only)
 
 - macOS: `sw_vers -productVersion` (14+), `xcodebuild -version` (tested with 27.3; older may fail).
-- Linux: `echo $XDG_SESSION_TYPE` (wayland), `echo $HYPRLAND_INSTANCE_SIGNATURE` (non-empty), `nvidia-smi`,
+- Linux: `echo $XDG_SESSION_TYPE` (wayland), `echo $HYPRLAND_INSTANCE_SIGNATURE $SWAYSOCK` (one non-empty), `nvidia-smi` (optional: without it, software video),
   `python3 --version` (3.10+), `pkg-config --exists libavcodec && echo ok`.
 - Android: `java -version` (17+), an Android SDK path, `adb version`.
 - Report what's missing and get permission before installing it.
@@ -40,7 +40,7 @@ The human-readable version of these steps is [INSTALL.md](INSTALL.md); use it as
 
 If the person's setup is in the "Install directly" column and the [Releases](https://github.com/moy418/atalaya-os/releases)
 page has a file for it (Mac DMG, Windows zip, Linux tarball, Android APK), use that instead of building: it is
-faster and needs fewer tools. Build from source for the Apple viewers (no download yet) and for anything you adapt.
+faster and needs fewer tools. iPhone and iPad: TestFlight (link in the README). Build from source for Apple TV and for anything you adapt.
 
 ## Step 3. Get the code
 
@@ -108,4 +108,4 @@ request so others can use it.
 ## Step 6. Finish
 
 Tell the person what you installed and where, how to start/stop it, how to uninstall (each guide in `docs/` has
-an Uninstall section), and that it's a beta: bugs go to GitHub issues, security problems to [SECURITY.md](SECURITY.md).
+an Uninstall section for the hosts), and that it's a beta: bugs go to GitHub issues, security problems to [SECURITY.md](SECURITY.md).

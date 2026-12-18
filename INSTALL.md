@@ -10,7 +10,7 @@ Two ways, both by hand:
   |---|---|
   | `Atalaya-Mac-<version>.dmg` (Mac host) | Open it, drag **Atalaya** to Applications, open it. If macOS says it can't check the app: System Settings → Privacy & Security → **Open Anyway**. Then allow Screen Recording and Accessibility (step 1.4 below). |
   | `Atalaya-Windows-<version>.zip` (Windows host, untested) | Unzip, double-click **Install Atalaya.cmd**, accept the administrator prompt. |
-  | `Atalaya-Linux-<version>.tar.gz` (Linux host) | Extract and run `./install.sh`. It checks your system first. |
+  | `Atalaya-Linux-<version>.tar.gz` (Linux host) | Extract it somewhere permanent (e.g. `~/atalaya-os`: the service runs from there) and run `./install.sh`. It checks your system first. |
   | `Atalaya-Android-<version>.apk` | Phones and tablets: open it on the device and allow the install. TVs: see [step 6](#6-viewer-on-android-tv--google-tv). |
   | iPhone, iPad | TestFlight public beta: https://testflight.apple.com/join/Z4QnVpJd (or build from source, step 4). Apple TV: build from source (step 5). |
 
@@ -27,11 +27,11 @@ If something is in the **"Use an AI agent"** column, give [AGENT-INSTALL.md](AGE
 | | Install directly (tested) | Use an AI agent to adapt |
 |---|---|---|
 | Mac host | macOS 14+ with the current Xcode (tested with 27.3) | older Xcode versions |
-| Linux host | Hyprland (full: virtual screens) or Sway (mirror), any GPU: NVENC on NVIDIA, otherwise software x264. Tested on Omarchy/Arch and Ubuntu 24.04 | GNOME, KDE, X11, other compositors |
+| Linux host | Hyprland (full: virtual screens) or Sway (mirror), any GPU: NVENC on NVIDIA, otherwise software x264. Tested on Omarchy/Arch (Hyprland) and in an Ubuntu 24.04 VM (Sway) | GNOME, KDE, X11, other compositors |
 | Windows host | — (written but untested) | Windows 10/11 |
-| iPhone / iPad | iOS 17+, built from a Mac with Xcode | — |
+| iPhone / iPad | iOS 17+: [TestFlight](https://testflight.apple.com/join/Z4QnVpJd), or built from a Mac with Xcode | — |
 | Apple TV | tvOS 17+, built from a Mac with Xcode | — |
-| Android TV, phone, tablet | Android 6+, APK built with JDK 17+ and the Android SDK (phones/tablets: new touch controls) | Fire TV |
+| Android TV, phone, tablet | Android 6+: the APK from Releases (phones/tablets: new touch controls) | Fire TV |
 
 You need two pieces:
 

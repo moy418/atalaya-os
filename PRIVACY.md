@@ -2,7 +2,7 @@
 
 *Last updated: December 17, 2026*
 
-Atalaya OS is open-source software that lets you view and control your own computers from your other devices. This policy covers the Atalaya OS apps (the iPhone/iPad, Apple TV and Android TV viewers, and the Mac, Linux and Windows hosts).
+Atalaya OS is open-source software that lets you view and control your own computers from your other devices. This policy covers the Atalaya OS apps (the iPhone/iPad, Apple TV and Android viewers, and the Mac, Linux and Windows hosts).
 
 ## What we collect
 

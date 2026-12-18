@@ -12,7 +12,7 @@
 | Mac: macOS won't open the downloaded app | System Settings → Privacy & Security → **Open Anyway**. |
 | Mac: black screen or no input | Grant Screen Recording and Accessibility, then quit and reopen Atalaya. |
 | Mac: a monitor stays dark after using Atalaya | Quit and reopen Atalaya (it recreates its virtual screen). Turn off "Show viewers the Mac's real screen" if you don't need it. |
-| Linux: no video | The host needs Hyprland and NVENC (NVIDIA). Check `journalctl --user -u atalaya-os-host -f`. |
+| Linux: no video | The host needs Hyprland or Sway (Wayland); video uses NVENC on NVIDIA or software x264 otherwise. Other desktops: adapt with an agent ([AGENT-INSTALL.md](../AGENT-INSTALL.md)). Check `journalctl --user -u atalaya-os-host -f`. |
 | Linux: typing doesn't work | Your user needs write access to `/dev/uinput`. |
 | Choppy video away from home | Lower the quality in the viewer's settings; check the Tailscale connection is direct (`tailscale status`). |
 | The viewer asks for the code again | The computer's identity changed (reinstalled) or you removed the device on the host. Pair again. |

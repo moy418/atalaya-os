@@ -12,7 +12,7 @@
 | Mac: pantalla negra o no responde al toque | Permite Grabación de pantalla y Accesibilidad, luego sal de Atalaya y ábrela otra vez. |
 | Mac: macOS no deja abrir la app descargada | Ajustes del Sistema → Privacidad y seguridad → **Abrir de todos modos**. |
 | Mac: un monitor se queda en negro después de usar Atalaya | Sal de Atalaya y ábrela otra vez (rehace su pantalla virtual). Apaga "Show viewers the Mac's real screen" si no lo necesitas. |
-| Linux: no hay video | El host necesita Hyprland y NVENC (NVIDIA). Revisa `journalctl --user -u atalaya-os-host -f`. Otro equipo: usa un agente con AGENT-INSTALL.es.md. |
+| Linux: no hay video | El host necesita Hyprland o Sway (Wayland); el video usa NVENC con NVIDIA o x264 por software con otras tarjetas. Revisa `journalctl --user -u atalaya-os-host -f`. Otro equipo: usa un agente con AGENT-INSTALL.es.md. |
 | Linux: no escribe | Tu usuario necesita permiso de escritura en `/dev/uinput`. |
 | Video entrecortado fuera de casa | Baja la calidad en los ajustes del visor; revisa que la conexión de Tailscale sea directa (`tailscale status`). |
 | El visor vuelve a pedir el código | Cambió la identidad de la computadora (se reinstaló) o quitaste el aparato en el host. Empareja otra vez. |
