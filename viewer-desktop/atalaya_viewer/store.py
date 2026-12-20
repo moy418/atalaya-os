@@ -52,6 +52,9 @@ class Store:
         pins.pop(host_id, None)
         self._write(self._pins_path, pins)
 
+    def forget_all_pins(self) -> None:
+        self._write(self._pins_path, {})
+
     # -- hosts added by address --
     def saved_hosts(self) -> list[SavedHost]:
         out = []

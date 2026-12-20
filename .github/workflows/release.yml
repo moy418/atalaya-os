@@ -114,6 +114,8 @@ jobs:
           case "${{ runner.os }}" in
             Windows) cp dist/Atalaya-Viewer.exe "../dist/Atalaya-Viewer-Windows-$v.exe" ;;
             Linux)   mkdir -p "Atalaya-Viewer-Linux-$v" && cp dist/Atalaya-Viewer README.md "Atalaya-Viewer-Linux-$v/" \
+                       && cp install-linux.sh "Atalaya-Viewer-Linux-$v/install.sh" \
+                       && cp atalaya_viewer/icon.png "Atalaya-Viewer-Linux-$v/atalaya-viewer.png" \
                        && tar czf "../dist/Atalaya-Viewer-Linux-$v.tar.gz" "Atalaya-Viewer-Linux-$v" ;;
             macOS)   codesign --force --deep -s - "dist/Atalaya Viewer.app" \
                        && ditto -c -k --keepParent "dist/Atalaya Viewer.app" "../dist/Atalaya-Viewer-Mac-$v.zip" ;;

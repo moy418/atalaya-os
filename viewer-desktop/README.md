@@ -10,20 +10,21 @@ From [Releases](https://github.com/moy418/atalaya-os/releases):
 | File | How to open it |
 |---|---|
 | `Atalaya-Viewer-Windows-<version>.exe` | Double-click it. If Windows SmartScreen says it protected your PC: **More info → Run anyway** (the beta isn't signed yet). |
-| `Atalaya-Viewer-Linux-<version>.tar.gz` | Extract and run `./Atalaya-Viewer` (x86-64; any desktop, X11 or Wayland). |
+| `Atalaya-Viewer-Linux-<version>.tar.gz` | Extract it and run `./install.sh` inside the folder: it adds **Atalaya Viewer** to your apps menu (no sudo; `./install.sh --uninstall` removes it). Or just run `./Atalaya-Viewer`. x86-64; any desktop, X11 or Wayland. |
 | `Atalaya-Viewer-Mac-<version>.zip` | Unzip and open **Atalaya Viewer**. If macOS says it can't check it: System Settings → Privacy & Security → **Open Anyway**. Apple silicon Macs. |
 
 ## Use it
 
 1. Start the Atalaya host on the computer you want to reach.
-2. Open Atalaya Viewer. Computers on the same network show up by themselves; or type an address
+2. Open Atalaya Viewer (**Info** has a quick guide; **Options** has language, sound, Ctrl-as-Cmd, full screen, connection info and forget paired computers). Computers on the same network show up by themselves; or type an address
    (`192.168.1.20`, `my-pc.local`, a Tailscale name or `100.x.y.z`, with `:port` if it isn't 47700).
 3. The first time, type the 6-digit code the other computer shows.
 
 | Key | What it does |
 |---|---|
 | **F11** | Full screen |
-| **F12** | Menu: full screen, Ctrl-as-Cmd, sound, disconnect |
+| **F12** or the **≡** button (top right) | Session menu: connection info, full screen, sound, Ctrl-as-Cmd, disconnect |
+| **F1** | Help (on the home screen) |
 | everything else | goes to the other computer (Esc, Alt+Tab inside the window, shortcuts…) |
 
 - **Controlling a Mac from a PC:** Ctrl works as ⌘ (Ctrl+C copies) and the Windows key as Control. Turn it off in the F12 menu.
