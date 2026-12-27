@@ -8,8 +8,8 @@ struct AtalayaViewerApp: App {
 
     var body: some Scene {
         WindowGroup {
+            // Dark while connected; the Library follows Settings > Appearance (ContentView sets it).
             ContentView(model: model)
-                .preferredColorScheme(.dark)
                 // atalayaos://open?host=linux|windows|mac|<name>: opens that computer as soon as it shows up.
                 .onOpenURL { url in
                     guard url.scheme == "atalayaos",

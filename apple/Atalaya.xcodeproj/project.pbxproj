@@ -101,6 +101,13 @@
 			path = "../host-mac/Host/Agent/ControlArbiter.swift";
 			sourceTree = SOURCE_ROOT;
 		};
+		1DE615EB1867107A95EEDF30 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = MachineSheet.swift;
+			path = Viewer/Library/MachineSheet.swift;
+			sourceTree = SOURCE_ROOT;
+		};
 		1EE1DEC51E1E88967EF2B3D9 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -131,6 +138,10 @@
 		20C07CC385397A8FA6B3E38E = {
 			isa = PBXBuildFile;
 			fileRef = 00E6C4030F75A27916B785C1;
+		};
+		21BB6F506D245788583264E4 = {
+			isa = PBXBuildFile;
+			fileRef = 1DE615EB1867107A95EEDF30;
 		};
 		2429CAC73F792D5BA6006F04 = {
 			isa = PBXFileReference;
@@ -289,6 +300,13 @@
 			path = "../host-mac/Host/App/HostController+Agents.swift";
 			sourceTree = SOURCE_ROOT;
 		};
+		4167FEEBAC2AF0AC45E37F01 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = ConnectionsView.swift;
+			path = Viewer/Library/ConnectionsView.swift;
+			sourceTree = SOURCE_ROOT;
+		};
 		43327175E3C0E96DAA29407D = {
 			isa = PBXGroup;
 			children = (
@@ -298,6 +316,10 @@
 			);
 			name = Products;
 			sourceTree = "<group>";
+		};
+		45AD2C4D45380353BFA2AEEA = {
+			isa = PBXBuildFile;
+			fileRef = DAF3B918597AA1D5EFF958E2;
 		};
 		47848B7669F1BB4B0E337251 = {
 			isa = PBXFileReference;
@@ -343,6 +365,10 @@
 				08697E434799DD1886AEA3AC,
 				90965EC5216CB8F0C747CA6A,
 				510BF64184A429554728B5DF,
+				4167FEEBAC2AF0AC45E37F01,
+				DAF3B918597AA1D5EFF958E2,
+				E8720C0103523ED50CB39A20,
+				1DE615EB1867107A95EEDF30,
 				4DAC141F82012CA8FD159201,
 				3A5342C3F285E3B5E5D1B7F5,
 				143316EFA63A64AFBD6358DC,
@@ -452,6 +478,10 @@
 				FFA81793C9AE820F85B31CA9,
 				CE94AA38664452977D584DC2,
 				752EF8277B4DB229C8E047D1,
+				DDE1D4208DA8F3084E917009,
+				45AD2C4D45380353BFA2AEEA,
+				82918630AF592C126720433E,
+				21BB6F506D245788583264E4,
 				B7DC5D8B17E85314A46D24AD,
 				A79FE39B47384EC9252E3317,
 				53B68A9B8F3B552367C5695D,
@@ -512,6 +542,10 @@
 		80A06986604BD412544911E0 = {
 			isa = PBXBuildFile;
 			fileRef = FEFDB6DD520E4AEC20EC6934;
+		};
+		82918630AF592C126720433E = {
+			isa = PBXBuildFile;
+			fileRef = E8720C0103523ED50CB39A20;
 		};
 		838753A38341AD7AE2800951 = {
 			isa = PBXBuildFile;
@@ -862,6 +896,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DAF3B918597AA1D5EFF958E2 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LibraryStyle.swift;
+			path = Viewer/Library/LibraryStyle.swift;
+			sourceTree = SOURCE_ROOT;
+		};
 		DD6BC6F59EBBD5A5B8FBC667 = {
 			isa = PBXBuildFile;
 			fileRef = 90965EC5216CB8F0C747CA6A;
@@ -869,6 +910,10 @@
 		DD93496AD478197850B94D93 = {
 			isa = PBXBuildFile;
 			fileRef = 8B2D74502986F5EC0A93C602;
+		};
+		DDE1D4208DA8F3084E917009 = {
+			isa = PBXBuildFile;
+			fileRef = 4167FEEBAC2AF0AC45E37F01;
 		};
 		DE70BAA76E3827842514AE04 = {
 			isa = PBXFileReference;
@@ -935,6 +980,13 @@
 			lastKnownFileType = sourcecode.swift;
 			name = MCPServer.swift;
 			path = "../host-mac/Host/Agent/MCPServer.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		E8720C0103523ED50CB39A20 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = Machine.swift;
+			path = Viewer/Library/Machine.swift;
 			sourceTree = SOURCE_ROOT;
 		};
 		E8924F78BC35813CA9CFA434 = {

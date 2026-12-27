@@ -4,8 +4,14 @@ import AtalayaKit
 
 struct ContentView: View {
     @ObservedObject var model: ViewerModel
+    @AppStorage(AppearanceSetting.storageKey) private var appearance = AppearanceSetting.system.rawValue
 
     var body: some View {
+        phaseView
+            .preferredColorScheme(model.phase == .idle ? AppearanceSetting(rawValue: appearance)?.scheme : ColorScheme.dark)
+    }
+
+    @ViewBuilder private var phaseView: some View {
         switch model.phase {
         case .streaming:
             SessionView(model: model)
@@ -15,6 +21,9 @@ struct ContentView: View {
             CenteredCard {
                 ProgressView().controlSize(.large)
                 Text("Conectando con \(host)…").font(.title3.weight(.semibold)).multilineTextAlignment(.center)
+                if let route = model.connectingRoute {
+                    Label(route.phrase, systemImage: route.icon).font(.subheadline).opacity(0.7)
+                }
                 Button("Cancelar", action: model.disconnect).buttonStyle(CardButtonStyle())
             }
         case .failed(let reason):
@@ -28,7 +37,7 @@ struct ContentView: View {
                 }
             }
         case .idle:
-            HostListView(browser: model.browser, onSelect: model.connect, target: $model.pendingTarget)
+            ConnectionsView(model: model, browser: model.browser, store: model.store, target: $model.pendingTarget)
         }
     }
 }
@@ -173,6 +182,7 @@ enum PortProbe {
 
 /// Computers found with Bonjour on this network, plus the ones added by address (Tailscale name or IP).
 /// Nothing is built in: a new install starts empty and finds hosts by itself.
+/// The viewer now opens `ConnectionsView` (Library/ConnectionsView.swift); this list stays for apps that embed the viewer.
 struct HostListView: View {
     @ObservedObject var browser: HostBrowser
     let onSelect: (HostEntry) -> Void
