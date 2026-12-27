@@ -73,10 +73,22 @@ final class ViewerModel: ObservableObject {
     }()
 
     let browser = HostBrowser()
+    let store = MachineStore()
     let screenView = RemoteScreenView()
+    /// Route being tried or used for the current connection (for the connecting screen).
+    @Published var connectingRoute: Route?
+
+    /// How to open a computer from the Library.
+    enum WayIn { case screen, agent }
 
     private var connection: ViewerConnection?
     private var lastHost: HostEntry?
+    /// Computer from the Library being opened (route choice, history), and the route that answered.
+    private var lastMachine: Machine?
+    private var activeRoute: Route?
+    private var sessionRecorded = false
+    private var openAgentWhenReady = false
+    private var routeTask: Task<Void, Never>?
     private var lastKeyframeRequest = Date.distantPast
 
     init() {
@@ -102,7 +114,10 @@ final class ViewerModel: ObservableObject {
 
     // MARK: Connection
 
-    func connect(_ host: HostEntry) {
+    func connect(_ host: HostEntry) { connect(host, keepMachine: false) }
+
+    private func connect(_ host: HostEntry, keepMachine: Bool) {
+        if !keepMachine { lastMachine = nil; activeRoute = nil }
         connection?.close()
         lastHost = host
         phase = .connecting(host.name)
@@ -148,11 +163,64 @@ final class ViewerModel: ObservableObject {
         pendingTarget = t
     }
 
+    // MARK: Library routes
+
+    /// Opens a computer from the Library: tries its routes in order (Automatic: the first that answers),
+    /// then connects. If none answers, it still connects with the first one so the real error shows.
+    func connect(machine: Machine, way: WayIn = .screen, only route: Route? = nil) {
+        let order = route.map { [$0] } ?? machine.route.order
+        let candidates: [(Route, NWEndpoint)] = order.compactMap { r in endpoint(for: machine, route: r).map { (r, $0) } }
+        routeTask?.cancel()
+        connection?.close()
+        connection = nil
+        lastMachine = machine
+        guard let first = candidates.first else {
+            phase = .failed("\(machine.name) no tiene dirección para esa ruta. Tócala en Library y agrega su nombre de Tailscale o su dirección local.")
+            return
+        }
+        sessionRecorded = false
+        openAgentWhenReady = way == .agent
+        phase = .connecting(machine.name)
+        connectingRoute = first.0
+        routeTask = Task { @MainActor [weak self] in
+            var chosen = first
+            if candidates.count > 1 {
+                for c in candidates {
+                    self?.connectingRoute = c.0
+                    if await EndpointProbe.answers(c.1) { chosen = c; break }
+                    if Task.isCancelled { return }
+                }
+            }
+            guard let self, !Task.isCancelled, case .connecting = self.phase else { return }
+            self.connectingRoute = chosen.0
+            self.activeRoute = chosen.0
+            self.connect(HostEntry(name: machine.name, endpoint: chosen.1, isManual: machine.bonjourName == nil), keepMachine: true)
+        }
+    }
+
+    /// Where a route of a computer points: its saved address, or for Local, the Bonjour service if it's on this network.
+    func endpoint(for m: Machine, route: Route) -> NWEndpoint? {
+        if let a = m.address(for: route), let e = AddressParser.endpoint(a) { return e }
+        if route == .local, let b = m.bonjourName, let h = browser.discovered.first(where: { $0.name == b }) { return h.endpoint }
+        return nil
+    }
+
+    /// Whether a computer can be reached by this route right now (an address is saved, or Bonjour sees it).
+    func hasRoute(_ m: Machine, _ route: Route) -> Bool { endpoint(for: m, route: route) != nil }
+
     func reconnect() {
-        if let lastHost { connect(lastHost) }
+        if let lastMachine {
+            connect(machine: store.machine(id: lastMachine.id) ?? lastMachine)
+        } else if let lastHost {
+            connect(lastHost)
+        }
     }
 
     func disconnect() {
+        routeTask?.cancel()
+        routeTask = nil
+        connectingRoute = nil
+        openAgentWhenReady = false
         connection?.close()
         connection = nil
         phase = .idle
@@ -193,6 +261,14 @@ final class ViewerModel: ObservableObject {
             }
             hostLocked = false
             phase = .streaming(hostName)
+            if let m = lastMachine, !sessionRecorded {
+                sessionRecorded = true
+                store.didConnect(m, route: activeRoute ?? .local)
+            }
+            if openAgentWhenReady {
+                openAgentWhenReady = false
+                showAgent = true
+            }
             requestKeyframe()
         case .agentState(let s):
             agent = s
